@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elegant Designs — Indoor Event Planning &amp; Décor · Dothan, Alabama</title>
+<link rel="canonical" href="https://elegantdesignsevent.com/" />
+<meta property="og:title" content="Elegant Designs — Event Planning &amp; Décor · Dothan, Alabama" />
+<meta property="og:description" content="Baby showers, kid parties, adult birthdays, weddings and receptions — styled down to the last detail." />
+<meta property="og:url" content="https://elegantdesignsevent.com/" />
+<meta property="og:image" content="https://elegantdesignsevent.com/img/mu-1.jpg" />
+<meta property="og:type" content="website" />
+<meta name="description" content="Elegant Designs plans and styles indoor baby showers, kid parties, adult birthdays, weddings and receptions in Dothan, Alabama. Starting prices, package ladders and consultations by appointment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Prata&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FBF9F5; color: #17140F; font-family: 'Archivo', system-ui, sans-serif; letter-spacing: -0.004em; }
+  a { color: #8E7142; text-decoration: none; }
+  a:hover { color: #17140F; }
+  button { font-family: inherit; }
+  input, select, textarea { font-family: inherit; font-size: 16px; }
+  img { display: block; }
+  @keyframes edFade { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+  @keyframes edRise { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FBF9F5">
+
+<header style="position:sticky;top:0;z-index:60;background:rgba(251,249,245,0.86);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid #E7E0D4">
+  <div style="max-width:1280px;margin:0 auto;padding:13px clamp(16px,4vw,44px);display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <button onClick="{{ goHome }}" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;flex:0 0 auto" style-active="transform:scale(0.98)">
+      <span style="display:block;font-family:'Bodoni Moda',Didot,serif;font-size:28px;font-weight:500;line-height:0.92;letter-spacing:-0.012em;color:#17140F;text-align:center">Elegant</span>
+      <span style="display:block;font-size:9.5px;font-weight:500;letter-spacing:0.46em;text-transform:uppercase;color:#8E7142;margin-top:4px;text-align:center;text-indent:0.46em">Designs</span>
+    </button>
+
+    <nav style="flex:1 1 auto;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-width:0">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="2">
+        <button onClick="{{ item.go }}" style="position:relative;background:none;border:none;cursor:pointer;padding:10px 14px;font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;color:#57514A;transition:color 140ms ease-out" style-hover="color:#17140F">
+          {{ item.label }}
+          <sc-if value="{{ item.active }}" hint-placeholder-val="{{ false }}">
+            <span style="position:absolute;left:14px;right:14px;bottom:2px;height:1px;background:#8E7142"></span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </nav>
+
+    <div style="flex:0 0 auto;display:flex;align-items:center;gap:16px">
+      <a href="tel:+13347183128" style="font-size:13.5px;letter-spacing:0.04em;color:#57514A">{{ phone }}</a>
+      <button onClick="{{ openConsult }}" style="background:#17140F;color:#FBF9F5;border:none;cursor:pointer;padding:13px 22px;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-active="transform:scale(0.97)" style-hover="background:#2E2720">Book a consultation</button>
+    </div>
+  </div>
+</header>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main style="animation:edFade 380ms ease-out both">
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));border-bottom:1px solid #E7E0D4">
+    <div style="padding:clamp(44px,6vw,92px) clamp(20px,5vw,68px);display:flex;flex-direction:column;justify-content:center;gap:24px">
+      <p style="margin:0;font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8E7142">Event planning &amp; décor · Dothan, Alabama</p>
+      <h1 style="margin:0;font-family:'Prata',Didot,serif;font-size:clamp(40px,6vw,74px);line-height:1.03;letter-spacing:-0.02em;color:#17140F;text-wrap:pretty">A room that already feels like the memory.</h1>
+      <p style="margin:0;max-width:44ch;font-size:17px;line-height:1.7;color:#57514A;text-wrap:pretty">Baby showers, kid parties, adult birthdays, weddings and receptions — planned, styled and set up by Ranada Doyle. Every package starts from a fixed ladder and moves with your guest count, décor level and venue.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button onClick="{{ openConsult }}" style="background:#17140F;color:#FBF9F5;border:none;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-active="transform:scale(0.97)" style-hover="background:#2E2720">Book a consultation</button>
+        <button onClick="{{ openQuote }}" style="background:transparent;color:#17140F;border:1px solid #17140F;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-active="transform:scale(0.97)" style-hover="background:#F2ECE2">Request a quote</button>
+      </div>
+      <p style="margin:0;font-size:13.5px;line-height:1.6;color:#6B655C">Indoor venues only — we do not take outdoor events, because of weather. Travel is available; mileage fees apply.</p>
+    </div>
+    <div style="position:relative;min-height:clamp(360px,52vw,620px);background:#F2ECE2">
+      <img src="img/mu-4.jpg" alt="Reception tablescape with ivory roses, gold charger plates, crystal glassware and tall candle centerpieces" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+    </div>
+  </section>
+
+  <section style="background:#17140F;color:#FBF9F5;padding:clamp(26px,3.2vw,42px) clamp(20px,5vw,68px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px">
+      <sc-for list="{{ facts }}" as="f" hint-placeholder-count="3">
+        <div>
+          <p style="margin:0 0 6px;font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:#CFB285">{{ f.label }}</p>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#EDE8DE">{{ f.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding:clamp(54px,7vw,104px) clamp(20px,5vw,68px)">
+    <div style="max-width:1280px;margin:0 auto">
+      <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">What we style</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:34px">
+        <h2 style="margin:0;font-family:'Prata',Didot,serif;font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-0.018em;max-width:22ch;text-wrap:pretty">Five ways in, one conversation.</h2>
+        <button onClick="{{ goServices }}" style="background:transparent;border:1px solid #17140F;cursor:pointer;padding:14px 24px;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:#17140F;transition:background 140ms ease-out" style-active="transform:scale(0.97)" style-hover="background:#F2ECE2">See all packages</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <sc-for list="{{ teasers }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.go }}" style="text-align:left;background:#FFFFFF;border:1px solid #E7E0D4;cursor:pointer;padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 180ms ease-out" style-hover="box-shadow:0 18px 40px -28px rgba(23,20,15,0.45)" style-active="transform:scale(0.99)">
+            <span style="display:block;aspect-ratio:4/3;overflow:hidden;background:#F2ECE2">
+              <img src="{{ t.src }}" alt="{{ t.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+            </span>
+            <span style="display:block;padding:20px 20px 24px">
+              <span style="display:block;font-family:'Prata',Didot,serif;font-size:25px;font-weight:400;line-height:1.12;color:#17140F">{{ t.name }}</span>
+              <span style="display:block;margin-top:9px;font-size:13px;letter-spacing:0.05em;color:#8E7142">{{ t.price }}</span>
+              <span style="display:block;margin-top:4px;font-size:13.5px;color:#6B655C">{{ t.guests }}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin:18px 0 0;font-size:12.5px;color:#6B655C">All figures are starting prices. Taxes and mileage are not included. Final pricing is confirmed in your contract.</p>
+    </div>
+  </section>
+
+  <section style="background:#17140F;color:#FBF9F5;padding:clamp(54px,7vw,104px) clamp(20px,5vw,68px)">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,72px);align-items:center">
+      <div style="max-width:440px;width:100%;justify-self:center;border:1px solid #8E7142;padding:10px">
+        <img src="img/bride-2026.png" alt="Mrs. Gillette, Elegant Designs 2026 Favorite Bride, in a white lace gown at a gold and ivory reception setup" loading="lazy" style="display:block;width:100%;height:auto" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p style="margin:0;font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#CFB285">2026 Bride of the Year</p>
+        <h2 style="margin:0;font-family:'Prata',Didot,serif;font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.06;letter-spacing:-0.02em;text-wrap:pretty">Meet Mrs. Gillette.</h2>
+        <p style="margin:0;max-width:48ch;font-size:16.5px;line-height:1.7;color:#EDE8DE;text-wrap:pretty">Our 2026 Facebook favorite bride. She embodies beauty, elegance and style, and we are excited to feature her as the face of our wedding design promotions.</p>
+        <p style="margin:0;max-width:48ch;font-size:15px;line-height:1.7;color:#CFC6B6;text-wrap:pretty">Each year we will celebrate a new Facebook favorite bride and feature her across our wedding promotions.</p>
+        <div style="height:1px;background:#3A332A;margin:6px 0"></div>
+        <p style="margin:0;font-family:'Prata',Didot,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:#FBF9F5">Will you be our next Facebook favorite bride?</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <button onClick="{{ goWeddings }}" style="background:#CFB285;color:#17140F;border:none;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-hover="background:#E0C79E" style-active="transform:scale(0.97)">See wedding packages</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#F5F0E8;border-top:1px solid #E7E0D4;border-bottom:1px solid #E7E0D4;padding:clamp(54px,7vw,104px) clamp(20px,5vw,68px)">
+    <div style="max-width:1280px;margin:0 auto">
+      <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Recent work</p>
+      <h2 style="margin:0 0 34px;font-family:'Prata',Didot,serif;font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-0.018em">Set up, styled, photographed.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+        <sc-for list="{{ homePhotos }}" as="p" hint-placeholder-count="8">
+          <button onClick="{{ p.open }}" style="padding:0;border:none;background:#E7E0D4;cursor:zoom-in;aspect-ratio:4/5;overflow:hidden;transition:transform 140ms ease-out" style-active="transform:scale(0.985)">
+            <img src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin:20px 0 0;font-size:13px;color:#6B655C">A filterable gallery by event type comes with the Gallery page.</p>
+    </div>
+  </section>
+
+  <section style="padding:clamp(54px,7vw,104px) clamp(20px,5vw,68px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(30px,5vw,68px)">
+      <div>
+        <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">How booking works</p>
+        <h2 style="margin:0 0 30px;font-family:'Prata',Didot,serif;font-size:clamp(30px,4vw,48px);line-height:1.06;letter-spacing:-0.018em">Three steps, in this order.</h2>
+        <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+            <li style="display:grid;grid-template-columns:42px 1fr;gap:16px;align-items:start">
+              <span style="font-family:'Prata',Didot,serif;font-size:31px;line-height:1;color:#8E7142">{{ s.n }}</span>
+              <span>
+                <span style="display:block;font-size:16px;font-weight:500;color:#17140F;margin-bottom:6px">{{ s.title }}</span>
+                <span style="display:block;font-size:15px;line-height:1.65;color:#57514A">{{ s.body }}</span>
+              </span>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E0D4;padding:clamp(26px,3.4vw,42px)">
+        <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Service area</p>
+        <p style="margin:0 0 18px;font-family:'Prata',Didot,serif;font-size:clamp(24px,3vw,33px);line-height:1.2;font-weight:400;color:#17140F">Dothan, Alabama and the surrounding Wiregrass area.</p>
+        <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#57514A">Travel beyond the local area is available and quoted with a mileage fee before booking. All events must be held at an indoor venue.</p>
+        <div style="height:1px;background:#E7E0D4;margin:0 0 24px"></div>
+        <dl style="margin:0;display:grid;gap:16px">
+          <div>
+            <dt style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#6B655C;margin-bottom:5px">Phone</dt>
+            <dd style="margin:0;font-size:17px;color:#17140F"><a href="tel:+13347183128" style="color:#17140F">{{ phone }}</a></dd>
+          </div>
+          <div>
+            <dt style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#6B655C;margin-bottom:5px">Email</dt>
+            <dd style="margin:0;font-size:17px;word-break:break-word"><a href="mailto:ranadadesigns@gmail.com" style="color:#17140F">{{ email }}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+<main style="animation:edFade 380ms ease-out both">
+
+  <section style="padding:clamp(44px,6vw,88px) clamp(20px,5vw,68px) clamp(26px,3vw,42px);border-bottom:1px solid #E7E0D4">
+    <div style="max-width:1280px;margin:0 auto">
+      <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Services &amp; packages</p>
+      <h1 style="margin:0 0 20px;font-family:'Prata',Didot,serif;font-size:clamp(36px,5.2vw,64px);line-height:1.04;letter-spacing:-0.02em;max-width:24ch;text-wrap:pretty">Choose your event.</h1>
+      <p style="margin:0;max-width:60ch;font-size:16.5px;line-height:1.7;color:#57514A">Each event type has its own page with its packages, what is included and photos of past setups. Every price is a starting price — taxes and mileage are not included, and final pricing is confirmed in your contract.</p>
+    </div>
+  </section>
+
+  <section style="padding:clamp(44px,6vw,88px) clamp(20px,5vw,68px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
+        <button onClick="{{ c.go }}" style="text-align:left;background:#FFFFFF;border:1px solid #E7E0D4;cursor:pointer;padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 180ms ease-out" style-hover="box-shadow:0 18px 40px -28px rgba(23,20,15,0.45)" style-active="transform:scale(0.99)">
+          <span style="display:block;aspect-ratio:4/3;overflow:hidden;background:#F2ECE2">
+            <img src="{{ c.hero }}" alt="{{ c.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+          </span>
+          <span style="display:flex;flex-direction:column;flex:1 1 auto;padding:22px 22px 24px">
+            <span style="display:block;font-family:'Prata',Didot,serif;font-size:26px;line-height:1.12;color:#17140F">{{ c.name }}</span>
+            <span style="display:block;margin-top:9px;font-size:13px;letter-spacing:0.05em;color:#8E7142">{{ c.price }}</span>
+            <span style="display:block;margin-top:4px;font-size:13.5px;color:#6B655C">{{ c.guests }}</span>
+            <span style="display:block;margin-top:18px;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:#17140F">View packages →</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding:clamp(40px,5vw,72px) clamp(20px,5vw,68px);border-top:1px solid #E7E0D4">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+      <sc-for list="{{ servicePolicies }}" as="p" hint-placeholder-count="4">
+        <div>
+          <p style="margin:0 0 6px;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#8E7142">{{ p.label }}</p>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#57514A">{{ p.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isCategory }}" hint-placeholder-val="{{ false }}">
+<main style="animation:edFade 380ms ease-out both">
+
+  <div style="border-bottom:1px solid #E7E0D4;background:#F5F0E8">
+    <div style="max-width:1280px;margin:0 auto;padding:12px clamp(20px,5vw,68px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px">
+      <button onClick="{{ goServices }}" style="background:none;border:none;cursor:pointer;padding:8px 0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#57514A" style-hover="color:#17140F">← All services</button>
+      <span style="width:1px;height:18px;background:#D8CFBE"></span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{ catTabs }}" as="tab" hint-placeholder-count="5">
+          <button onClick="{{ tab.go }}" style="cursor:pointer;border:1px solid #17140F;padding:9px 14px;font-size:10.5px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;background:{{ tab.bg }};color:{{ tab.fg }};transition:background 140ms ease-out" style-active="transform:scale(0.97)">{{ tab.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));border-bottom:1px solid #E7E0D4">
+    <div style="padding:clamp(40px,5.5vw,84px) clamp(20px,5vw,68px);display:flex;flex-direction:column;justify-content:center;gap:22px">
+      <p style="margin:0;font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8E7142">{{ cat.name }}</p>
+      <h1 style="margin:0;font-family:'Prata',Didot,serif;font-size:clamp(36px,5.2vw,64px);line-height:1.04;letter-spacing:-0.02em;color:#17140F;text-wrap:pretty">{{ cat.title }}</h1>
+      <p style="margin:0;max-width:46ch;font-size:16.5px;line-height:1.7;color:#57514A;text-wrap:pretty">{{ cat.intro }}</p>
+      <p style="margin:0;font-size:15px;letter-spacing:0.04em;color:#8E7142">{{ cat.priceLine }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button onClick="{{ openConsult }}" style="background:#17140F;color:#FBF9F5;border:none;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-active="transform:scale(0.97)" style-hover="background:#2E2720">Book a consultation</button>
+        <button onClick="{{ openCatQuote }}" style="background:transparent;color:#17140F;border:1px solid #17140F;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-active="transform:scale(0.97)" style-hover="background:#F2ECE2">Request a quote</button>
+      </div>
+    </div>
+    <div style="position:relative;min-height:clamp(340px,46vw,560px);background:#F2ECE2">
+      <img src="{{ cat.hero }}" alt="{{ cat.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+    </div>
+  </section>
+
+  <section style="padding:clamp(44px,6vw,88px) clamp(20px,5vw,68px)">
+    <div style="max-width:1280px;margin:0 auto">
+      <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Packages</p>
+      <h2 style="margin:0 0 8px;font-family:'Prata',Didot,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-0.018em">{{ cat.packagesTitle }}</h2>
+      <p style="margin:0 0 30px;max-width:62ch;font-size:15px;line-height:1.65;color:#6B655C">{{ cat.packagesNote }}</p>
+
+      <sc-if value="{{ cat.hasTiers }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
+          <sc-for list="{{ cat.tiers }}" as="t" hint-placeholder-count="5">
+            <article style="background:#FFFFFF;border:1px solid #E7E0D4;padding:24px 22px;display:flex;flex-direction:column">
+              <sc-if value="{{ t.hasName }}" hint-placeholder-val="{{ false }}">
+                <p style="margin:0 0 10px;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#8E7142">{{ t.name }}</p>
+              </sc-if>
+              <h3 style="margin:0 0 4px;font-family:'Prata',Didot,serif;font-weight:400;font-size:29px;line-height:1">{{ t.price }}</h3>
+              <p style="margin:0 0 18px;font-size:13px;letter-spacing:0.05em;color:#8E7142">{{ t.guests }}</p>
+              <ul style="margin:0;padding:0;list-style:none;display:grid;gap:8px">
+                <sc-for list="{{ t.items }}" as="it" hint-placeholder-count="5">
+                  <li style="display:grid;grid-template-columns:12px 1fr;gap:9px;font-size:14.5px;line-height:1.5;color:#57514A">
+                    <span style="color:#B79A6B">·</span>
+                    <span>{{ it }}</span>
+                  </li>
+                </sc-for>
+              </ul>
+            </article>
+          </sc-for>
+        </div>
+        <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+          <div style="background:#17140F;color:#FBF9F5;padding:30px 28px">
+            <p style="margin:0 0 8px;font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:#CFB285">Luxury tiers</p>
+            <p style="margin:0 0 10px;font-family:'Prata',Didot,serif;font-size:29px;line-height:1.1">$4,500 · $5,000 · $6,000 and up</p>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:#EDE8DE">Fully customizable around your theme, guest count, budget and overall vision.</p>
+          </div>
+          <div style="background:#F5F0E8;border:1px solid #E7E0D4;padding:30px 28px">
+            <p style="margin:0 0 8px;font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Before you book</p>
+            <p style="margin:0 0 10px;font-size:15px;line-height:1.65;color:#57514A">Guests can be added up to 60 days before your event, and final guest counts are due no later than 60 days out. Some changes are not possible inside 60 days.</p>
+            <p style="margin:0;font-size:12.5px;color:#6B655C">Starting prices · taxes and mileage not included</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ cat.hasWeddings }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px">
+          <sc-for list="{{ cat.weddings }}" as="w" hint-placeholder-count="2">
+            <article style="background:#FFFFFF;border:1px solid #E7E0D4;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column">
+              <h3 style="margin:0 0 6px;font-family:'Prata',Didot,serif;font-weight:400;font-size:clamp(24px,2.8vw,31px);line-height:1.15">{{ w.name }}</h3>
+              <p style="margin:0 0 4px;font-size:15px;color:#8E7142;letter-spacing:0.04em">{{ w.priceLine }}</p>
+              <p style="margin:0 0 22px;font-size:13.5px;color:#6B655C">{{ w.note }}</p>
+              <div style="height:1px;background:#E7E0D4;margin:0 0 22px"></div>
+              <ul style="margin:0;padding:0;list-style:none;display:grid;gap:9px">
+              <sc-for list="{{ w.items }}" as="it" hint-placeholder-count="8">
+                <li style="display:grid;grid-template-columns:13px 1fr;gap:10px;font-size:15px;line-height:1.55;color:#57514A">
+                  <span style="color:#B79A6B">·</span>
+                  <span>{{ it }}</span>
+                </li>
+              </sc-for>
+            </ul>
+              <p style="margin:24px 0 0;font-size:12.5px;color:#6B655C">Starting price · taxes and mileage not included</p>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ cat.hasBuild }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFFFF;border:1px solid #E7E0D4;padding:clamp(24px,3.4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,48px);align-items:start">
+          <ul style="margin:0;padding:0;list-style:none;display:grid;gap:9px">
+              <sc-for list="{{ cat.build }}" as="bl" hint-placeholder-count="5">
+                <li style="display:grid;grid-template-columns:13px 1fr;gap:10px;font-size:15px;line-height:1.55;color:#57514A">
+                  <span style="color:#B79A6B">·</span>
+                  <span>{{ bl }}</span>
+                </li>
+              </sc-for>
+            </ul>
+          <div>
+            <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#57514A">Tell us the occasion, guest count and the pieces you want. The package is priced around exactly that — no fixed ladder.</p>
+            <button onClick="{{ openCatQuote }}" style="background:#17140F;color:#FBF9F5;border:none;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-active="transform:scale(0.97)" style-hover="background:#2E2720">Request a quote</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ cat.hasRentals }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          <sc-for list="{{ cat.rentals }}" as="r" hint-placeholder-count="6">
+            <div style="background:#FFFFFF;border:1px solid #E7E0D4;overflow:hidden">
+              <span style="display:block;aspect-ratio:1/1;background:#F2ECE2">
+                <img src="{{ r.src }}" alt="{{ r.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+              </span>
+              <span style="display:block;padding:16px 16px 18px;font-size:14.5px;line-height:1.45;color:#17140F">{{ r.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:18px 0 0;font-size:13px;color:#6B655C">Rental pricing depends on scope and date, so items are quoted rather than listed.</p>
+      </sc-if>
+    </div>
+  </section>
+
+  <sc-if value="{{ cat.isWeddings }}" hint-placeholder-val="{{ false }}">
+  <section style="background:#17140F;color:#FBF9F5;padding:clamp(54px,7vw,104px) clamp(20px,5vw,68px)">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,72px);align-items:center">
+      <div style="max-width:440px;width:100%;justify-self:center;border:1px solid #8E7142;padding:10px">
+        <img src="img/bride-2026.png" alt="Mrs. Gillette, Elegant Designs 2026 Favorite Bride, in a white lace gown at a gold and ivory reception setup" loading="lazy" style="display:block;width:100%;height:auto" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p style="margin:0;font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#CFB285">2026 Bride of the Year</p>
+        <h2 style="margin:0;font-family:'Prata',Didot,serif;font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.06;letter-spacing:-0.02em;text-wrap:pretty">Meet Mrs. Gillette.</h2>
+        <p style="margin:0;max-width:48ch;font-size:16.5px;line-height:1.7;color:#EDE8DE;text-wrap:pretty">Our 2026 Facebook favorite bride. She embodies beauty, elegance and style, and we are excited to feature her as the face of our wedding design promotions.</p>
+        <p style="margin:0;max-width:48ch;font-size:15px;line-height:1.7;color:#CFC6B6;text-wrap:pretty">Each year we will celebrate a new Facebook favorite bride and feature her across our wedding promotions.</p>
+        <div style="height:1px;background:#3A332A;margin:6px 0"></div>
+        <p style="margin:0;font-family:'Prata',Didot,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:#FBF9F5">Will you be our next Facebook favorite bride?</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <button onClick="{{ openCatQuote }}" style="background:#CFB285;color:#17140F;border:none;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-hover="background:#E0C79E" style-active="transform:scale(0.97)">Request a wedding quote</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{ cat.hasPhotos }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#F5F0E8;border-top:1px solid #E7E0D4;padding:clamp(44px,6vw,88px) clamp(20px,5vw,68px)">
+      <div style="max-width:1280px;margin:0 auto">
+        <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Gallery</p>
+        <h2 style="margin:0 0 30px;font-family:'Prata',Didot,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-0.018em">{{ cat.galleryTitle }}</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+          <sc-for list="{{ catPhotos }}" as="p" hint-placeholder-count="8">
+            <button onClick="{{ p.open }}" style="padding:0;border:none;background:#E7E0D4;cursor:zoom-in;aspect-ratio:4/5;overflow:hidden" style-active="transform:scale(0.985)">
+              <img src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section style="padding:clamp(40px,5vw,72px) clamp(20px,5vw,68px);border-top:1px solid #E7E0D4">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+      <sc-for list="{{ servicePolicies }}" as="p" hint-placeholder-count="4">
+        <div>
+          <p style="margin:0 0 6px;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#8E7142">{{ p.label }}</p>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#57514A">{{ p.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="border-top:1px solid #E7E0D4">
+    <button onClick="{{ nextCat.go }}" style="width:100%;background:#FBF9F5;border:none;cursor:pointer;padding:clamp(28px,4vw,48px) clamp(20px,5vw,68px);text-align:left;transition:background 140ms ease-out" style-hover="background:#F5F0E8">
+      <span style="display:block;max-width:1280px;margin:0 auto">
+        <span style="display:block;font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142;margin-bottom:8px">Next service</span>
+        <span style="display:block;font-family:'Prata',Didot,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.1;color:#17140F">{{ nextCat.name }} →</span>
+      </span>
+    </button>
+  </div>
+
+</main>
+</sc-if>
+
+<section style="background:#17140F;color:#FBF9F5;padding:clamp(48px,6vw,90px) clamp(20px,5vw,68px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(26px,4vw,56px);align-items:center">
+    <div>
+      <h2 style="margin:0 0 14px;font-family:'Prata',Didot,serif;font-size:clamp(30px,4vw,50px);line-height:1.05;letter-spacing:-0.02em;text-wrap:pretty">Tell me the date and the vision.</h2>
+      <p style="margin:0;max-width:48ch;font-size:16px;line-height:1.7;color:#EDE8DE">A consultation is a conversation, not a reservation — no date is held without a nonrefundable deposit and a signed contract.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start">
+      <button onClick="{{ openConsult }}" style="background:#FBF9F5;color:#17140F;border:none;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase" style-active="transform:scale(0.97)" style-hover="background:#EDE8DE">Book a consultation</button>
+      <button onClick="{{ openQuote }}" style="background:transparent;color:#FBF9F5;border:1px solid #FBF9F5;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase" style-active="transform:scale(0.97)" style-hover="background:rgba(251,249,245,0.12)">Request a quote</button>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#FBF9F5;border-top:1px solid #E7E0D4;padding:clamp(34px,4vw,56px) clamp(20px,5vw,68px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px">
+    <div>
+      <p style="margin:0;font-family:'Bodoni Moda',Didot,serif;font-size:32px;font-weight:500;line-height:0.92;letter-spacing:-0.012em;color:#17140F">Elegant</p>
+      <p style="margin:5px 0 0;font-size:11px;font-weight:500;letter-spacing:0.46em;text-transform:uppercase;color:#8E7142;text-indent:0.46em">Designs</p>
+      <div style="display:flex;align-items:center;gap:8px;margin:12px 0 0;max-width:230px">
+        <span style="flex:1 1 auto;height:1px;background:#D8CFBE"></span>
+        <span style="font-family:'Prata',Didot,serif;font-size:12px;color:#8E7142">❖</span>
+        <span style="flex:1 1 auto;height:1px;background:#D8CFBE"></span>
+      </div>
+      <p style="margin:10px 0 0;font-size:9.5px;letter-spacing:0.3em;text-transform:uppercase;color:#57514A">Event planning &amp; design</p>
+      <p style="margin:16px 0 0;font-size:14.5px;line-height:1.6;color:#57514A">Indoor event planning and décor. Travel available with mileage fees.</p>
+    </div>
+    <div>
+      <p style="margin:0 0 8px;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#6B655C">Contact</p>
+      <p style="margin:0 0 4px;font-size:15px"><a href="tel:+13347183128" style="color:#17140F">{{ phone }}</a></p>
+      <p style="margin:0;font-size:15px;word-break:break-word"><a href="mailto:ranadadesigns@gmail.com" style="color:#17140F">{{ email }}</a></p>
+    </div>
+    <div>
+      <p style="margin:0 0 8px;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#6B655C">Payment</p>
+      <p style="margin:0;font-size:14.5px;line-height:1.65;color:#57514A">Zelle · Cash App $designs1129 · Apple Pay · Square invoice · PayPal · Venmo. All payments are nonrefundable.</p>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:90;background:rgba(23,20,15,0.92);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,54px);cursor:zoom-out;animation:edFade 200ms ease-out both">
+    {{ lightboxImage }}
+  </div>
+</sc-if>
+
+<sc-if value="{{ panel }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:100;background:rgba(23,20,15,0.55);display:flex;align-items:flex-end;justify-content:center;animation:edFade 180ms ease-out both">
+    <div onClick="{{ closePanel }}" style="position:absolute;inset:0"></div>
+    <div style="position:relative;width:100%;max-width:760px;max-height:92vh;overflow:auto;background:#FBF9F5;border:1px solid #E7E0D4;animation:edRise 260ms ease-out both">
+      <div style="position:sticky;top:0;background:rgba(251,249,245,0.94);backdrop-filter:blur(14px);border-bottom:1px solid #E7E0D4;padding:18px clamp(20px,4vw,34px);display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{ panelTabs }}" as="tab" hint-placeholder-count="2">
+            <button onClick="{{ tab.go }}" style="cursor:pointer;white-space:nowrap;border:1px solid #17140F;padding:11px 18px;font-size:10.5px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;background:{{ tab.bg }};color:{{ tab.fg }}">{{ tab.label }}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{ closePanel }}" style="background:none;border:none;cursor:pointer;font-size:22px;line-height:1;color:#57514A;padding:6px" style-hover="color:#17140F">×</button>
+      </div>
+
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:clamp(34px,5vw,58px) clamp(20px,4vw,34px);text-align:center">
+          <p style="margin:0 0 12px;font-family:'Prata',Didot,serif;font-size:32px;line-height:1.15;color:#17140F">{{ sentTitle }}</p>
+          <p style="margin:0 auto 24px;max-width:46ch;font-size:15.5px;line-height:1.7;color:#57514A">{{ sentBody }}</p>
+          <button onClick="{{ closePanel }}" style="background:#17140F;color:#FBF9F5;border:none;cursor:pointer;padding:14px 26px;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase">Close</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showConsult }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:clamp(24px,4vw,36px) clamp(20px,4vw,34px) clamp(28px,4vw,40px)">
+          <h2 style="margin:0 0 8px;font-family:'Prata',Didot,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1">Book a consultation</h2>
+          <p style="margin:0 0 22px;font-size:15px;line-height:1.65;color:#57514A">Thirty minutes, by phone or in person, for a $50 fee paid at booking. A consultation does not reserve your event date.</p>
+          <div style="border:1px solid #E7E0D4;background:#FFFFFF;padding:22px 22px 24px;margin-bottom:18px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px">
+              <span style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#8E7142">Consultation fee</span>
+              <span style="font-family:'Prata',Didot,serif;font-size:30px;line-height:1;color:#17140F">$50</span>
+            </div>
+            <p style="margin:0 0 18px;font-size:13.5px;line-height:1.6;color:#6B655C">Paid at booking to confirm your time. Nonrefundable, like all payments.</p>
+            <ol style="margin:0;padding:0;list-style:none;display:grid;gap:12px">
+              <sc-for list="{{ consultSteps }}" as="st" hint-placeholder-count="3">
+                <li style="display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:baseline">
+                  <span style="font-family:'Prata',Didot,serif;font-size:17px;color:#8E7142">{{ st.n }}</span>
+                  <span style="font-size:15px;line-height:1.55;color:#57514A">{{ st.text }}</span>
+                </li>
+              </sc-for>
+            </ol>
+          </div>
+          <a href="{{ squareUrl }}" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;gap:10px;background:#17140F;color:#FBF9F5;text-decoration:none;padding:17px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 140ms ease-out" style-hover="background:#2E2720;color:#FBF9F5" style-active="transform:scale(0.98)">Pay $50 &amp; book →</a>
+          <p style="margin:12px 0 0;text-align:center;font-size:12.5px;line-height:1.55;color:#6B655C">Opens Elegant Designs' secure Square checkout.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showQuote }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:clamp(24px,4vw,36px) clamp(20px,4vw,34px) clamp(28px,4vw,40px)">
+          <h2 style="margin:0 0 8px;font-family:'Prata',Didot,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1">Request a quote</h2>
+          <p style="margin:0 0 24px;font-size:15px;line-height:1.65;color:#57514A">The more of this you fill in, the closer the first number will be. Indoor venues only.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px">
+            <sc-for list="{{ quoteFields }}" as="f" hint-placeholder-count="8">
+              <label style="display:grid;gap:6px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6B655C">{{ f.label }}
+                <input type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.placeholder }}" style="border:1px solid #E7E0D4;background:#FFFFFF;padding:13px 14px;color:#17140F" />
+              </label>
+            </sc-for>
+            <label style="display:grid;gap:6px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6B655C">Event type
+              <select value="{{ eventType }}" onChange="{{ setEventType }}" style="border:1px solid #E7E0D4;background:#FFFFFF;padding:13px 14px;color:#17140F">
+                <sc-for list="{{ eventTypes }}" as="t" hint-placeholder-count="5">
+                  <option value="{{ t }}">{{ t }}</option>
+                </sc-for>
+              </select>
+            </label>
+          </div>
+          <p style="margin:0 0 10px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6B655C">Services you are interested in</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+            <sc-for list="{{ serviceChips }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.toggle }}" style="cursor:pointer;border:1px solid #17140F;padding:10px 16px;font-size:13px;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <label style="display:grid;gap:6px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6B655C;margin-bottom:18px">Your vision
+            <textarea value="{{ vision }}" onChange="{{ setVision }}" rows="4" placeholder="Theme, colors, must-haves, anything you have saved." style="border:1px solid #E7E0D4;background:#FFFFFF;padding:13px 14px;color:#17140F;resize:vertical"></textarea>
+          </label>
+          <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#6B655C">All payments are nonrefundable. Amounts above the deposit become a credit usable within one year of the original event date, subject to availability — never cash.</p>
+          <sc-if value="{{ showQuoteError }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#9A3B2E">{{ quoteError }}</p>
+          </sc-if>
+          <button onClick="{{ submit }}" disabled="{{ sendingQuote }}" style="background:#17140F;color:#FBF9F5;border:none;cursor:pointer;padding:16px 28px;font-size:11.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase" style-hover="background:#2E2720" style-active="transform:scale(0.98)">{{ quoteButton }}</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"squareBookingUrl":{"editor":"text","default":"https://checkout.square.site/merchant/MLD0B12ZJTZ1G/checkout/BVMPD4DQAJ37D4GQRJL3W3Z7","tsType":"string","section":"Booking"}}'>
+const IMG = 'img/';
+
+const TEASERS = [
+  { cat: 'baby', name: 'Baby showers', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'bs-5.jpg', alt: 'Blue and white baby shower display with a balloon garland and an oversized BABY sign' },
+  { cat: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'kp-4.jpg', alt: 'Pastel balloon arch over a dessert cart at a first birthday party' },
+  { cat: 'weddings', name: 'Weddings & receptions', price: 'Starting at $5,500', guests: 'Up to 100 guests', src: IMG + 'mu-1.jpg', alt: 'Long reception table with ivory and blush florals, candles and gold accents' },
+  { cat: 'birthdays', name: 'Adult birthdays & build your own', price: 'Starting at $1,700', guests: 'Five tiers · or build your own', src: IMG + 'ad-1.jpg', alt: 'Black and white milestone birthday tablescape with tall feather centerpieces' }
+];
+
+const HOME_PHOTOS = [
+  { src: IMG + 'bs-4.jpg', alt: 'Blush rose and pampas centerpiece with gold accents at a baby shower' },
+  { src: IMG + 'kp-2.jpg', alt: 'Long pink kid party table set with florals and themed place settings' },
+  { src: IMG + 'ad-2.jpg', alt: 'Navy and gold 60th birthday tablescape with charger plates' },
+  { src: IMG + 'bs-9.jpg', alt: 'Pink and purple castle backdrop with gold and lilac balloons' },
+  { src: IMG + 'kp-3.jpg', alt: 'Basketball themed party with jersey backdrop and hoop centerpieces' },
+  { src: IMG + 'bs-7.jpg', alt: 'Teddy bear safari baby shower table with greenery and orange accents' },
+  { src: IMG + 'ad-3.jpg', alt: 'Royal blue and gold backdrop with specialty seating and gold pedestals' },
+  { src: IMG + 'kp-6.jpg', alt: 'Minnie Mouse first birthday cake table in pink and white' },
+  { src: IMG + 'bs-2.jpg', alt: 'Dusty blue balloon garland beside a tiered favor display' },
+  { src: IMG + 'bs-10.jpg', alt: 'Citrus themed shower with a drink wall and tall floral centerpieces' },
+  { src: IMG + 'kp-5.jpg', alt: 'Crowned first birthday backdrop with blue and white balloons' },
+  { src: IMG + 'mu-3.jpg', alt: 'Red floral backdrop with pillar candles and a personalized photo display' }
+];
+
+const WEDDINGS = [
+  {
+    name: 'Weddings & receptions',
+    priceLine: 'Starting at $5,500 · up to 100 guests',
+    note: 'Deposit $500 · $500 off when paid in full upfront',
+    items: ['Coordination and full reception setup', 'Bride and groom specialty seating and sweetheart table', 'Luxury bridal party seating and table décor with name sets', 'Backdrops and reserved family seating', 'Cake table and centerpieces', 'Charger plates, glasses and napkins', 'Florals and candles throughout', 'Customized toasting glasses and cake knife set']
+  },
+  {
+    name: 'All-Inclusive Elegant Package',
+    priceLine: 'Starting at $9,500 · up to 100 guests',
+    note: 'Deposit $1,000 · $500 off when paid in full upfront · books are open',
+    items: ['Everything in the wedding package', 'Cake, plus a cake table or cake swing', 'DJ and 360 photo booth', 'Catering — two meats, two sides, rolls, tea and lemonade', 'Host for the event', 'Full florals']
+  }
+];
+
+const BABY = [
+  { price: '$1,700', guests: 'Up to 50 guests', items: ['Themed décor', 'Shower favors', 'Balloons', 'Welcome sign', 'Themed photo displays'] },
+  { price: '$2,000', guests: 'Up to 50 guests', items: ['Everything in $1,700', 'Sweet treats', 'Floor wrap', 'Custom backdrop', 'Baby letter display'] },
+  { price: '$2,500', guests: 'Up to 50 guests', items: ['Everything in $2,000', 'Candy wall', 'Lounge area', 'Baby letters'] },
+  { price: '$2,800', guests: 'Up to 50 guests', items: ['Everything in $2,500', '360 photo booth', 'Expanded lounge area', 'Baby letters'] },
+  { price: '$3,050', guests: '50 to 75 guests', items: ['Everything in $2,800', 'Store area with customized items', 'Lounge', "Baby's name display", 'Two-tier cake'] }
+];
+
+const ADULT = [
+  { name: 'Classic Celebration', price: '$1,700', guests: 'Up to 50 guests', items: ['Basic décor in your chosen theme and colors', 'Party favors', 'Balloon décor', 'Welcome sign', 'Personalized photo displays'] },
+  { name: 'Signature Celebration', price: '$2,000', guests: 'Up to 50 guests', items: ['Décor in your chosen theme and colors', 'Party favors', 'Balloon décor', 'Welcome sign', 'Personalized photo displays', 'Sweet treats', 'Floor wrap', 'Customized backdrop', 'Age display'] },
+  { name: 'Luxury Celebration', price: '$2,500', guests: 'Up to 50 guests', items: ['Full décor in your chosen theme and colors', 'Party favors', 'Balloon décor', 'Welcome sign', 'Personalized photo displays', 'Sweet treats', 'Floor wrap', 'Customized backdrop', 'Candy wall', 'Lounge area'] },
+  { name: 'Premier Celebration', price: '$2,800', guests: 'Up to 50 guests', items: ['Full décor in your chosen theme and colors', 'Party favors', 'Balloon décor', 'Welcome sign', 'Personalized photo displays', 'Sweet treats', 'Floor wrap', 'Customized backdrop', 'Lounge area', '360 photo booth'] },
+  { name: 'Ultimate Celebration', price: '$3,050', guests: 'For 50–75 guests', items: ['Full décor in your chosen theme and colors', 'Party favors', 'Balloon décor and garlands', 'Welcome sign', 'Personalized photo displays', 'Sweet treats', 'Floor wrap', 'Customized backdrop', 'Candy wall', '360 photo booth', 'Lounge area', 'Champagne wall', 'Personalized name display of up to six letters, or an age display', 'Two-tier cake'] }
+];
+
+const KIDS = [
+  { price: '$1,700', guests: 'Up to 50 guests', items: ['Themed décor', 'Party favors', 'Balloons', 'Welcome sign', 'Themed photo displays'] },
+  { price: '$2,000', guests: 'Up to 50 guests', items: ['Everything in $1,700', 'Sweet treats', 'Floor wrap', 'Custom backdrop', 'Age-number display'] },
+  { price: '$2,500', guests: 'Up to 50 guests', items: ['Everything in $2,000', 'Candy wall', 'Lounge area', 'White inflatable'] },
+  { price: '$2,800', guests: 'Up to 50 guests', items: ['Everything in $2,500', '360 photo booth', 'One inflatable', 'Soft-play area'] },
+  { price: '$3,050', guests: '50 to 75 guests', items: ['Everything in $2,800', 'Lounge and name or age display', 'Two-tier cake', 'Inflatable and ball pit with slide', 'Soft play'] }
+];
+
+const RENTALS = [
+  { name: 'Backdrops & draping', src: IMG + 'ad-3.jpg', alt: 'Royal blue draped backdrop with gold trim' },
+  { name: 'Specialty seating & lounge', src: IMG + 'bs-1.jpg', alt: 'White specialty throne seating framed by a pink and lilac balloon garland' },
+  { name: 'Candy walls & treat displays', src: IMG + 'kp-4.jpg', alt: 'Pastel dessert cart with treat jars and balloons' },
+  { name: 'Table décor & chargers', src: IMG + 'mu-4.jpg', alt: 'Ivory rose centerpiece with gold chargers and crystal glassware' },
+  { name: '360 photo booth', src: IMG + 'bs-8.jpg', alt: 'Photo booth shell with blue and white balloons' },
+  { name: 'Inflatables & soft play', src: IMG + 'bs-9.jpg', alt: 'Castle play backdrop with soft play pieces' }
+];
+
+
+const P = (pre, alts) => alts.map((alt, i) => ({ src: IMG + pre + (i + 1) + '.jpg', alt: alt }));
+
+const BUILD = [
+  'Any event type, any guest count',
+  'Priced from the services and items you actually want',
+  'Retirement parties, anniversaries, graduations and corporate celebrations',
+  'Larger weddings and receptions beyond 100 guests',
+  'Rentals only, if that is all you need'
+];
+
+const CATS = [
+  {
+    id: 'baby', name: 'Baby showers', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests',
+    title: 'Baby showers, styled down to the favors.',
+    intro: 'Five tiers on one ladder — from themed décor, balloons and favors up to a candy wall, lounge, 360 photo booth and a two-tier cake.',
+    priceLine: 'Starting at $1,700 · up to 75 guests',
+    hero: IMG + 'bs-5.jpg', alt: 'Blue and white baby shower display with a balloon garland and an oversized BABY sign',
+    packagesTitle: 'Baby shower packages', packagesNote: 'Each tier includes everything in the one before it. Prices are starting prices for the guest count shown.',
+    tiers: BABY, eventType: 'Baby shower', chip: 'Baby shower', galleryTitle: 'Baby showers we have styled',
+    photos: P('bs-', ['Princess photo booth with costumed princesses and a pink, white and lilac balloon garland', 'Black favor shelf beside a slate blue balloon garland', 'Black and royal blue tablescape with candelabras and an Oh Baby neon sign', 'Blush rose and pampas centerpiece with a gold table number', 'Blue and white hot air balloon shower with an Oh Baby backdrop and oversized BABY letters', 'My Little Cutie teddy bear sign with a basket of oranges', 'Teddy bear hugging a tree centerpiece on an orange and green table', 'Airline themed telephone booth with blue, white and gold balloons', 'Pink and blue castle backdrop with purple and gold balloons', 'My Sonshine shower with yellow drinks and treats walls', 'Black sequin tablescape with crystal chandelier and feather centerpieces', 'Black ostrich feather centerpiece with a Welcoming maternity backdrop', 'Light-up BABY marquee letters before a black and royal blue balloon stage', 'Royal blue and black tables facing a lit BABY marquee and balloon stage', 'Black velvet table with blue wisteria, Oh Baby neon and a candy wall', 'Personalized We Can Bearly Wait favor bags and bottles', 'Orange tree centerpiece with teddy bears at a citrus shower', 'What a Cutie centerpiece with oranges, greenery and orange satin bows', 'Baby K store favor wall with personalized cups and travel pillows', 'Gold favors shelf with pink accents beside a maternity photo cutout', 'Once Upon a Time storybook backdrop with a Cinderella character', 'Princess Isle storybook arch entrance with purple balloons', 'My Sonshine maternity photo boards with a yellow balloon garland', 'My Sonshine thank-you card beside an orange and white floral centerpiece', 'Once Upon a Time display with storybook pedestals and balloon clouds', 'Pink and lilac balloon arch framing maternity photo boards', 'Polar bear and disco ball centerpiece on a winter wonderland table', 'Winter wonderland shower with blue chair sashes and silver balloons', 'Royal blue airline themed table with plane centerpiece and passport place cards', 'Luggage Drop Off Here sign for an airline themed shower', 'Baby Khaza airline table beside a personalized favor shelf', 'Baby Khaza boarding gate entrance', 'Garden shower with a green balloon garland, florals and GAIA marquee letters', 'My Pumpkin fall shower table with a carved name pumpkin', 'Hot air balloon cutout and favors wall with brown and blue balloons', 'Cutie Mart favor shop with personalized snacks and shirts', 'Blush pink and ivory tables with gold candelabras and floral centerpieces', 'Baby K Airlines passport sign beside a light blue chair'])
+  },
+  {
+    id: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests',
+    title: 'Kid parties with the whole room in on the theme.',
+    intro: 'Five tiers on one ladder — from themed décor and balloons up to inflatables, soft play, a ball pit with slide and a two-tier cake.',
+    priceLine: 'Starting at $1,700 · up to 75 guests',
+    hero: IMG + 'kp-4.jpg', alt: 'Pastel balloon arch over a dessert cart at a first birthday party',
+    packagesTitle: 'Kid party packages', packagesNote: 'Each tier includes everything in the one before it. Prices are starting prices for the guest count shown.',
+    tiers: KIDS, eventType: 'Kid party', chip: 'Kid party', galleryTitle: 'Kid parties we have styled',
+    photos: P('kp-', ['Kid party themed backdrop and balloons', 'Long pink party table set with florals and themed place settings', 'Basketball themed party with jersey backdrop and hoop centerpieces', 'Pastel balloon arch over a dessert cart', 'Crowned first birthday backdrop with blue and white balloons', 'Minnie Mouse first birthday cake table in pink and white', 'Carti Halftime light-up marquee letters with a green, black and white football balloon garland', 'Carti’s Store football party favor shop with personalized snacks, bottles and shirts', 'Football party table with touchdown favor boxes, turf runner and goalpost photo centerpieces', 'Green football concession stands with black velvet tables and football balloons', 'Khiyle’s Karnival design concept with pink striped circus tents, balloons and a carousel horse', 'Unicorn centerpiece with yellow balloons in front of a pastel balloon carousel', 'Carnival first birthday with a melting ice cream centerpiece, treat cart, favor tower and plush animals', 'Pink and white soft play area with a personalized ball pit and treat display'])
+  },
+  {
+    id: 'weddings', name: 'Weddings & receptions', price: 'Starting at $5,500', guests: 'Up to 100 guests',
+    title: 'Weddings and receptions, coordinated and fully set.',
+    intro: 'Two packages for up to 100 guests — full reception setup and styling, or the all-inclusive with cake, DJ, catering and a host.',
+    priceLine: 'Starting at $5,500 · up to 100 guests · $500 off when paid in full',
+    hero: IMG + 'mu-1.jpg', alt: 'Long reception table with ivory and blush florals, candles and gold accents',
+    packagesTitle: 'Wedding packages', packagesNote: 'Both wedding packages include $500 off when paid in full upfront. Larger weddings are quoted through build your own.',
+    weddings: WEDDINGS, eventType: 'Wedding or reception', chip: 'Wedding or reception', galleryTitle: 'Receptions we have styled',
+    photos: P('mu-', ['Long reception table with ivory and blush florals and candles', 'Reception table setting with florals and gold accents', 'Red floral backdrop with pillar candles and a photo display', 'Ivory rose tablescape with gold chargers and crystal glassware', 'Dusty blue velvet head table with tall silver vases of ivory hydrangeas and navy roses', 'Sage green and ivory barn reception with gold candelabras and tall hydrangea centerpieces', 'Burgundy and blush floral centerpiece on a gold arch stand', 'Black candlelit reception table with white hydrangeas and black candelabras', 'Sweetheart table with a gold backdrop, personalized monogram and burgundy and coral florals', 'Mirrored reception table with gold goblets, crystal candelabra and white roses'])
+  },
+  {
+    id: 'birthdays', name: 'Adult birthdays & build your own', price: 'Starting at $1,700', guests: 'Five tiers · or build your own',
+    title: 'Celebrate in style, down to the last detail.',
+    intro: 'Décor designed around your theme, colors and vision — for birthdays, milestone celebrations and other adult parties. Or build your own custom event package.',
+    priceLine: 'Starting at $1,700 · up to 75 guests · travel and taxes not included',
+    hero: IMG + 'ad-1.jpg', alt: 'Black and white milestone birthday tablescape with tall feather centerpieces',
+    packagesTitle: '2026 Adult Celebration Décor Packages', packagesNote: 'Celebrate in style with décor designed around your theme, colors and vision. Travel and taxes are not included. Prefer to pick item by item? Build your own custom package below.',
+    tiers: ADULT, build: BUILD, eventType: 'Adult birthday', chip: 'Build your own', galleryTitle: 'Celebrations we have styled',
+    photos: P('ad-', ['Black and white milestone tablescape with feather centerpieces', 'Navy and gold 60th birthday tablescape with charger plates', 'Royal blue and gold backdrop with specialty seating']).concat([{ src: IMG + 'mu-3.jpg', alt: 'Red floral backdrop with pillar candles and a personalized photo display' }])
+  },
+  {
+    id: 'rentals', name: 'Rentals', price: 'Quoted per item', guests: 'Backdrops, seating, booths and more',
+    title: 'Browse the pieces, add them to an enquiry.',
+    intro: 'Backdrops, specialty seating, candy walls, 360 photo booth, inflatables, soft play, lounge sets and table décor — on their own or with any package.',
+    priceLine: 'Quoted by scope and date',
+    hero: IMG + 'ad-3.jpg', alt: 'Royal blue draped backdrop with gold trim and specialty seating',
+    packagesTitle: 'Rental categories', packagesNote: 'The full rental catalog fills in once item photos are supplied.',
+    rentals: RENTALS, eventType: 'Other', chip: 'Rentals only', galleryTitle: '', photos: []
+  }
+];
+
+const CHIPS = ['Wedding or reception', 'All-inclusive package', 'Baby shower', 'Kid party', 'Adult birthday', 'Retirement party', 'Build your own', 'Rentals only'];
+
+class Component extends DCLogic {
+  state = {
+    page: 'home',
+    ladder: 'baby',
+    panel: null,
+    tab: 'consult',
+    sent: null,
+    lightbox: null,
+    day: null,
+    slot: null,
+    consultName: '',
+    consultPhone: '',
+    q: { name: '', email: '', phone: '', date: '', venue: '', guests: '', theme: '', budget: '' },
+    eventType: 'Baby shower',
+    services: [],
+    vision: '',
+    cat: 'baby',
+    payMethod: 'card', cardNum: '', cardExp: '', cardCvc: '', cardZip: '',
+    paying: false, payTried: false
+  };
+
+  sendQuote = async () => {
+    const s = this.state, q = s.q || {};
+    if (!(q.name || '').trim() || !((q.email || '').trim() || (q.phone || '').trim())) {
+      this.setState({ quoteError: 'Please add your name and an email or phone number.' }); return;
+    }
+    this.setState({ sendingQuote: true, quoteError: '' });
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/Ranadadesigns@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New quote request — ' + (s.eventType || 'Event') + ' — ' + (q.name || ''),
+          _template: 'table', _captcha: 'false', _replyto: q.email || '',
+          Name: q.name, Email: q.email, Phone: q.phone, 'Event type': s.eventType, 'Event date': q.date,
+          Venue: q.venue, Guests: q.guests, 'Theme or colors': q.theme, Budget: q.budget,
+          Services: (s.services || []).join(', '), Vision: s.vision
+        })
+      });
+      if (!r.ok) throw new Error();
+      this.setState({ sendingQuote: false, sent: 'quote' });
+    } catch (e) {
+      this.setState({ sendingQuote: false, quoteError: 'Something went wrong sending your request. Please call or text 334-718-3128.' });
+    }
+  };
+
+  goCat = (id) => { this.setState({ page: 'category', cat: id, lightbox: null }); window.scrollTo(0, 0); };
+  digits = (v, n) => v.replace(/\D/g, '').slice(0, n);
+  openCatQuote = () => {
+    const c = CATS.find(x => x.id === this.state.cat) || CATS[0];
+    this.setState({ panel: true, tab: 'quote', sent: null, eventType: c.eventType, services: [c.chip] });
+  };
+
+  go = (page) => { this.setState({ page: page, lightbox: null }); window.scrollTo(0, 0); };
+  openPanel = (tab) => this.setState({ panel: true, tab: tab, sent: null });
+
+  setQ = (k) => (e) => this.setState(s => ({ q: Object.assign({}, s.q, { [k]: e.target.value }) }));
+
+  renderVals() {
+    const s = this.state;
+    const ink = '#17140F', ivory = '#FBF9F5';
+    const pill = (on) => ({ bg: on ? ink : 'transparent', fg: on ? ivory : ink });
+
+    const navItems = [
+      { label: 'Home', active: s.page === 'home', go: () => this.go('home') },
+      { label: 'Services & packages', active: s.page === 'services' || s.page === 'category', go: () => this.go('services') }
+    ];
+
+    const tiers = s.ladder === 'baby' ? BABY : KIDS;
+    const ladderTabs = [
+      Object.assign({ label: 'Baby showers', go: () => this.setState({ ladder: 'baby' }) }, pill(s.ladder === 'baby')),
+      Object.assign({ label: 'Kid parties', go: () => this.setState({ ladder: 'kid' }) }, pill(s.ladder === 'kid'))
+    ];
+
+    // consultation calendar — placeholder availability, Tue/Thu/Sat open
+    const now = new Date();
+    const year = now.getFullYear(), month = now.getMonth();
+    const first = new Date(year, month, 1).getDay();
+    const total = new Date(year, month + 1, 0).getDate();
+    const calendar = [];
+    for (let i = 0; i < first; i++) calendar.push({ label: '', disabled: true, bg: 'transparent', border: 'transparent', fg: '#6B655C', cursor: 'default', pick: () => {} });
+    for (let d = 1; d <= total; d++) {
+      const dow = new Date(year, month, d).getDay();
+      const open = d > now.getDate() && (dow === 2 || dow === 4 || dow === 6);
+      const picked = s.day === d;
+      calendar.push({
+        label: String(d), disabled: !open,
+        bg: picked ? ink : (open ? '#FFFFFF' : 'transparent'),
+        border: picked ? ink : (open ? '#E7E0D4' : 'transparent'),
+        fg: picked ? ivory : (open ? ink : '#B9B2A6'),
+        cursor: open ? 'pointer' : 'default',
+        pick: open ? (() => this.setState({ day: d })) : (() => {})
+      });
+    }
+    const slots = ['10:00 am', '11:30 am', '1:00 pm', '3:00 pm', '5:30 pm'].map(l =>
+      Object.assign({ label: l, pick: () => this.setState({ slot: l }) }, pill(s.slot === l)));
+
+    const monthName = new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+    const quoteFields = [
+      { label: 'Name', key: 'name', type: 'text', placeholder: 'Your name' },
+      { label: 'Email', key: 'email', type: 'email', placeholder: 'you@email.com' },
+      { label: 'Phone', key: 'phone', type: 'tel', placeholder: '(334) 000-0000' },
+      { label: 'Event date', key: 'date', type: 'date', placeholder: '' },
+      { label: 'Venue or location', key: 'venue', type: 'text', placeholder: 'Indoor venue' },
+      { label: 'Estimated guests', key: 'guests', type: 'text', placeholder: 'e.g. 50' },
+      { label: 'Theme or colors', key: 'theme', type: 'text', placeholder: 'Sage and ivory' },
+      { label: 'Budget range', key: 'budget', type: 'text', placeholder: '$2,000 – $3,000' }
+    ].map(f => ({ label: f.label, type: f.type, placeholder: f.placeholder, value: s.q[f.key], set: this.setQ(f.key) }));
+
+    const dayLabel = s.day ? new Date(year, month, s.day).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : null;
+
+    const cat = CATS.find(x => x.id === s.cat) || CATS[0];
+    const ci = CATS.indexOf(cat);
+    const nxt = CATS[(ci + 1) % CATS.length];
+    const cardOk = this.digits(s.cardNum, 16).length >= 15 && this.digits(s.cardExp, 4).length === 4 && this.digits(s.cardCvc, 4).length >= 3 && this.digits(s.cardZip, 5).length === 5;
+    const missing = [];
+    if (!s.day) missing.push('a day');
+    if (!s.slot) missing.push('a time');
+    if (!s.consultName.trim()) missing.push('your name');
+    if (!s.consultPhone.trim()) missing.push('your phone');
+    if (s.payMethod === 'card' && !cardOk) missing.push('complete card details');
+    const fmtCard = (v) => this.digits(v, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+    const fmtExp = (v) => { const d = this.digits(v, 4); return d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; };
+
+    return {
+      phone: '334-718-3128',
+      isCategory: s.page === 'category',
+      categories: CATS.map(c => ({ name: c.name, price: c.price, guests: c.guests, hero: c.hero, alt: c.alt, go: () => this.goCat(c.id) })),
+      catTabs: CATS.map(c => Object.assign({ label: c.id === 'birthdays' ? 'Adult birthdays' : c.name, go: () => this.goCat(c.id) }, pill(c.id === cat.id))),
+      cat: Object.assign({}, cat, { tiers: (cat.tiers || []).map(t => Object.assign({ hasName: !!t.name }, t)), hasTiers: !!cat.tiers, isWeddings: cat.id === 'weddings', hasWeddings: !!cat.weddings, hasBuild: !!cat.build, hasRentals: !!cat.rentals, hasPhotos: cat.photos.length > 0 }),
+      catPhotos: cat.photos.map(p => Object.assign({}, p, { open: () => this.setState({ lightbox: p }) })),
+      nextCat: { name: nxt.name, go: () => this.goCat(nxt.id) },
+      openCatQuote: this.openCatQuote,
+      squareUrl: this.props.squareBookingUrl || 'https://checkout.square.site/merchant/MLD0B12ZJTZ1G/checkout/BVMPD4DQAJ37D4GQRJL3W3Z7',
+      consultSteps: [
+        { n: '1', text: 'Pay the $50 consultation fee securely through Square.' },
+        { n: '2', text: 'Add your name, phone and preferred days and times in the checkout note.' },
+        { n: '3', text: 'Ranada will call or text you to confirm your consultation time.' }
+      ],
+      goWeddings: () => this.goCat('weddings'),
+      payMethods: [
+        Object.assign({ label: 'Card', pick: () => this.setState({ payMethod: 'card' }) }, pill(s.payMethod === 'card')),
+        Object.assign({ label: 'Cash App', pick: () => this.setState({ payMethod: 'cashapp' }) }, pill(s.payMethod === 'cashapp'))
+      ],
+      payByCard: s.payMethod === 'card',
+      payByCashApp: s.payMethod === 'cashapp',
+      cardNum: s.cardNum, cardExp: s.cardExp, cardCvc: s.cardCvc, cardZip: s.cardZip,
+      setCardNum: (e) => this.setState({ cardNum: fmtCard(e.target.value) }),
+      setCardExp: (e) => this.setState({ cardExp: fmtExp(e.target.value) }),
+      setCardCvc: (e) => this.setState({ cardCvc: this.digits(e.target.value, 4) }),
+      setCardZip: (e) => this.setState({ cardZip: this.digits(e.target.value, 5) }),
+      paying: s.paying,
+      showPayError: s.payTried && missing.length > 0,
+      payError: 'Still needed: ' + missing.join(', ') + '.',
+      consultButton: s.paying ? 'Processing…' : (s.payMethod === 'card' ? 'Pay $50 & confirm' : 'Confirm — paying by Cash App'),
+      submitConsult: () => {
+        if (missing.length) { this.setState({ payTried: true }); return; }
+        this.setState({ paying: true });
+        setTimeout(() => this.setState({ paying: false, payTried: false, sent: 'consult' }), 1300);
+      },
+      email: 'ranadadesigns@gmail.com',
+      isHome: s.page === 'home',
+      isServices: s.page === 'services',
+      navItems: navItems,
+      goHome: () => this.go('home'),
+      goServices: () => this.go('services'),
+      openConsult: () => this.openPanel('consult'),
+      openQuote: () => this.openPanel('quote'),
+
+      facts: [
+        { label: 'Indoor events only', body: 'No outdoor setups, no weather risk. Your venue must be indoors.' },
+        { label: 'Dates are not held', body: 'A date is secured only once the nonrefundable deposit and signed contract are received.' },
+        { label: 'Starting prices', body: 'Pricing moves with guest count, items included and how extravagant the décor is. Taxes and mileage not included.' }
+      ],
+      teasers: TEASERS.map(t => Object.assign({}, t, { go: () => this.goCat(t.cat) })),
+      homePhotos: HOME_PHOTOS.map(p => Object.assign({}, p, { open: () => this.setState({ lightbox: p }) })),
+      steps: [
+        { n: '01', title: 'Book a consultation', body: 'Thirty minutes to talk through the date, the guest count and the look you want. The $50 fee is paid when you book; it does not hold your event date.' },
+        { n: '02', title: 'Get your quote and contract', body: 'A written starting price built from your guest count, the items you want and the décor level, followed by the contract.' },
+        { n: '03', title: 'Deposit secures the date', body: 'The nonrefundable deposit and a signed contract are what reserve your date. Nothing before that does.' }
+      ],
+
+      weddings: WEDDINGS,
+      ladderTabs: ladderTabs,
+      tiers: tiers,
+      buildYourOwn: [
+        'Any event type, any guest count',
+        'Priced from the services and items you actually want',
+        'Rentals only, if that is all you need',
+        'Larger weddings and receptions beyond 100 guests',
+        'Retirement parties, anniversaries, graduations and corporate celebrations'
+      ],
+      rentalCats: RENTALS,
+      servicePolicies: [
+        { label: 'Indoor only', body: 'We do not take outdoor events, because of weather. The venue must be indoors.' },
+        { label: 'Taxes & mileage', body: 'Not included in any price shown. Travel is available and quoted before booking.' },
+        { label: '60-day cutoff', body: 'Guests can be added up to 60 days out; final counts and most changes close at 60 days.' },
+        { label: 'Deposit & contract', body: 'No date is held without a nonrefundable deposit and a signed contract. All payments are nonrefundable.' }
+      ],
+
+      lightbox: !!s.lightbox,
+      lightboxImage: s.lightbox ? React.createElement('img', {
+        src: s.lightbox.src, alt: s.lightbox.alt,
+        style: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }
+      }) : null,
+      closeLightbox: () => this.setState({ lightbox: null }),
+
+      panel: !!s.panel,
+      closePanel: () => this.setState({ panel: null, sent: null }),
+      panelTabs: [
+        Object.assign({ label: 'Consultation', go: () => this.setState({ tab: 'consult', sent: null }) }, pill(s.tab === 'consult')),
+        Object.assign({ label: 'Quote', go: () => this.setState({ tab: 'quote', sent: null }) }, pill(s.tab === 'quote'))
+      ],
+      sent: !!s.sent,
+      sentTitle: s.sent === 'quote' ? 'Request received.' : (s.payMethod === 'card' ? 'Consultation booked.' : 'Consultation requested.'),
+      sentBody: s.sent === 'quote'
+        ? 'Ranada will reply with a starting price and next steps. Remember that no date is held until a deposit and signed contract are in.'
+        : ((s.payMethod === 'card' ? '$50 paid. ' : 'Send $50 to $designs1129 on Cash App to lock it in. ') + (dayLabel ? dayLabel + (s.slot ? ' at ' + s.slot : '') + ' — ' : '') + 'Ranada will confirm by phone. A consultation does not reserve your event date.'),
+      showConsult: !s.sent && s.tab === 'consult',
+      showQuote: !s.sent && s.tab === 'quote',
+      submit: this.sendQuote,
+      sendingQuote: s.sendingQuote,
+      quoteButton: s.sendingQuote ? 'Sending…' : 'Send my request',
+      showQuoteError: !!s.quoteError,
+      quoteError: s.quoteError,
+
+      monthLabel: monthName,
+      dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      calendar: calendar,
+      slots: slots,
+      consultName: s.consultName,
+      consultPhone: s.consultPhone,
+      setConsultName: (e) => this.setState({ consultName: e.target.value }),
+      setConsultPhone: (e) => this.setState({ consultPhone: e.target.value }),
+      consultSummary: dayLabel ? 'Selected: ' + dayLabel + (s.slot ? ' at ' + s.slot : ' — pick a time') : 'Pick a day and a time above.',
+
+      quoteFields: quoteFields,
+      eventTypes: ['Baby shower', 'Kid party', 'Adult birthday', 'Wedding or reception', 'Retirement party', 'Other'],
+      eventType: s.eventType,
+      setEventType: (e) => this.setState({ eventType: e.target.value }),
+      serviceChips: CHIPS.map(c => Object.assign({
+        label: c,
+        toggle: () => this.setState(st => ({ services: st.services.indexOf(c) > -1 ? st.services.filter(x => x !== c) : st.services.concat([c]) }))
+      }, pill(s.services.indexOf(c) > -1))),
+      vision: s.vision,
+      setVision: (e) => this.setState({ vision: e.target.value })
+    };
+  }
+}
+
+</script>
+</body>
+</html>
