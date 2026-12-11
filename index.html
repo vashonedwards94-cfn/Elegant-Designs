@@ -266,6 +266,7 @@
     </div>
   </section>
 
+  <sc-if value="{{ cat.hasPackages }}" hint-placeholder-val="{{ true }}">
   <section style="padding:clamp(44px,6vw,88px) clamp(20px,5vw,68px)">
     <div style="max-width:1280px;margin:0 auto">
       <p style="margin:0 0 14px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Packages</p>
@@ -360,6 +361,7 @@
       </sc-if>
     </div>
   </section>
+  </sc-if>
 
   <sc-if value="{{ cat.isWeddings }}" hint-placeholder-val="{{ false }}">
   <section style="background:#17140F;color:#FBF9F5;padding:clamp(54px,7vw,104px) clamp(20px,5vw,68px)">
@@ -555,25 +557,26 @@
 const IMG = 'img/';
 
 const TEASERS = [
-  { cat: 'baby', name: 'Baby showers', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'bs-5.jpg', alt: 'Blue and white baby shower display with a balloon garland and an oversized BABY sign' },
-  { cat: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'kp-4.jpg', alt: 'Pastel balloon arch over a dessert cart at a first birthday party' },
-  { cat: 'weddings', name: 'Weddings & receptions', price: 'Starting at $5,500', guests: 'Up to 100 guests', src: IMG + 'mu-1.jpg', alt: 'Long reception table with ivory and blush florals, candles and gold accents' },
-  { cat: 'birthdays', name: 'Adult birthdays & build your own', price: 'Starting at $1,700', guests: 'Five tiers · or build your own', src: IMG + 'ad-1.jpg', alt: 'Black and white milestone birthday tablescape with tall feather centerpieces' }
+  { cat: 'baby', name: 'Baby showers', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'bsn-13.jpg', alt: 'Princess Kayle castle backdrop with a tiered display cake and lit marquee letters' },
+  { cat: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'kpn-9.jpg', alt: 'Long basketball party tables with gold chairs and a neon number 5' },
+  { cat: 'weddings', name: 'Weddings & receptions', price: 'Starting at $5,500', guests: 'Up to 100 guests', src: IMG + 'wd-2.jpg', alt: 'Dusty blue velvet reception table with tall silver vases of ivory and navy roses' },
+  { cat: 'birthdays', name: 'Adult birthdays & build your own', price: 'Starting at $1,700', guests: 'Five tiers · or build your own', src: IMG + 'adn-2.jpg', alt: 'Black velvet 18th birthday table with silver candelabras and a light-up 18' },
+  { cat: 'corporate', name: 'Corporate & community events', price: 'Custom quote', guests: 'Company, school and community events', src: IMG + 'cc-9.jpg', alt: 'Sprinkle Squad Bakery Storefront with a striped awning, favors wall and cupcake props' }
 ];
 
 const HOME_PHOTOS = [
-  { src: IMG + 'bs-4.jpg', alt: 'Blush rose and pampas centerpiece with gold accents at a baby shower' },
-  { src: IMG + 'kp-2.jpg', alt: 'Long pink kid party table set with florals and themed place settings' },
-  { src: IMG + 'ad-2.jpg', alt: 'Navy and gold 60th birthday tablescape with charger plates' },
-  { src: IMG + 'bs-9.jpg', alt: 'Pink and purple castle backdrop with gold and lilac balloons' },
-  { src: IMG + 'kp-3.jpg', alt: 'Basketball themed party with jersey backdrop and hoop centerpieces' },
-  { src: IMG + 'bs-7.jpg', alt: 'Teddy bear safari baby shower table with greenery and orange accents' },
-  { src: IMG + 'ad-3.jpg', alt: 'Royal blue and gold backdrop with specialty seating and gold pedestals' },
-  { src: IMG + 'kp-6.jpg', alt: 'Minnie Mouse first birthday cake table in pink and white' },
-  { src: IMG + 'bs-2.jpg', alt: 'Dusty blue balloon garland beside a tiered favor display' },
-  { src: IMG + 'bs-10.jpg', alt: 'Citrus themed shower with a drink wall and tall floral centerpieces' },
-  { src: IMG + 'kp-5.jpg', alt: 'Crowned first birthday backdrop with blue and white balloons' },
-  { src: IMG + 'mu-3.jpg', alt: 'Red floral backdrop with pillar candles and a personalized photo display' }
+  { src: IMG + 'bsn-13.jpg', alt: 'Princess Kayle castle backdrop with a tiered display cake and lit marquee letters' },
+  { src: IMG + 'kpn-9.jpg', alt: 'Long basketball party tables with gold chairs and a neon number 5' },
+  { src: IMG + 'wd-2.jpg', alt: 'Dusty blue velvet reception table with tall silver vases of ivory and navy roses' },
+  { src: IMG + 'adn-19.jpg', alt: 'Royal blue and gold 60th birthday table with a mirrored centerpiece and portrait banner' },
+  { src: IMG + 'bsn-34.jpg', alt: 'Green balloon tree with lit butterflies beside framed maternity portraits' },
+  { src: IMG + 'kpn-31.jpg', alt: 'Carti Halftime light-up marquee letters with a green, black and white balloon garland' },
+  { src: IMG + 'wd-3.jpg', alt: 'Sage green and ivory barn reception with gold candelabras and hydrangea centerpieces' },
+  { src: IMG + 'cc-9.jpg', alt: 'Sprinkle Squad Bakery Storefront with a striped awning, favors wall and cupcake props' },
+  { src: IMG + 'bsn-26.jpg', alt: 'Baby K Airlines stroller of white and blue roses beside a velvet loveseat' },
+  { src: IMG + 'kpn-15.jpg', alt: 'Kalyanis Bowtique backdrop with a Minnie balloon and tiered treat display' },
+  { src: IMG + 'adn-3.jpg', alt: 'Silver candelabra tablescape with black glassware in front of a light-up 18' },
+  { src: IMG + 'wd-16.jpg', alt: 'Ivory reception table with gold goblets and a gold rose cutout backdrop' }
 ];
 
 const WEDDINGS = [
@@ -641,40 +644,50 @@ const CATS = [
     title: 'Baby showers, styled down to the favors.',
     intro: 'Five tiers on one ladder — from themed décor, balloons and favors up to a candy wall, lounge, 360 photo booth and a two-tier cake.',
     priceLine: 'Starting at $1,700 · up to 75 guests',
-    hero: IMG + 'bs-5.jpg', alt: 'Blue and white baby shower display with a balloon garland and an oversized BABY sign',
+    hero: IMG + 'bsn-13.jpg', alt: 'Princess Kayle castle backdrop with a tiered display cake and lit marquee letters',
     packagesTitle: 'Baby shower packages', packagesNote: 'Each tier includes everything in the one before it. Prices are starting prices for the guest count shown.',
     tiers: BABY, eventType: 'Baby shower', chip: 'Baby shower', galleryTitle: 'Baby showers we have styled',
-    photos: P('bs-', ['Princess photo booth with costumed princesses and a pink, white and lilac balloon garland', 'Black favor shelf beside a slate blue balloon garland', 'Black and royal blue tablescape with candelabras and an Oh Baby neon sign', 'Blush rose and pampas centerpiece with a gold table number', 'Blue and white hot air balloon shower with an Oh Baby backdrop and oversized BABY letters', 'My Little Cutie teddy bear sign with a basket of oranges', 'Teddy bear hugging a tree centerpiece on an orange and green table', 'Airline themed telephone booth with blue, white and gold balloons', 'Pink and blue castle backdrop with purple and gold balloons', 'My Sonshine shower with yellow drinks and treats walls', 'Black sequin tablescape with crystal chandelier and feather centerpieces', 'Black ostrich feather centerpiece with a Welcoming maternity backdrop', 'Light-up BABY marquee letters before a black and royal blue balloon stage', 'Royal blue and black tables facing a lit BABY marquee and balloon stage', 'Black velvet table with blue wisteria, Oh Baby neon and a candy wall', 'Personalized We Can Bearly Wait favor bags and bottles', 'Orange tree centerpiece with teddy bears at a citrus shower', 'What a Cutie centerpiece with oranges, greenery and orange satin bows', 'Baby K store favor wall with personalized cups and travel pillows', 'Gold favors shelf with pink accents beside a maternity photo cutout', 'Once Upon a Time storybook backdrop with a Cinderella character', 'Princess Isle storybook arch entrance with purple balloons', 'My Sonshine maternity photo boards with a yellow balloon garland', 'My Sonshine thank-you card beside an orange and white floral centerpiece', 'Once Upon a Time display with storybook pedestals and balloon clouds', 'Pink and lilac balloon arch framing maternity photo boards', 'Polar bear and disco ball centerpiece on a winter wonderland table', 'Winter wonderland shower with blue chair sashes and silver balloons', 'Royal blue airline themed table with plane centerpiece and passport place cards', 'Luggage Drop Off Here sign for an airline themed shower', 'Baby Khaza airline table beside a personalized favor shelf', 'Baby Khaza boarding gate entrance', 'Garden shower with a green balloon garland, florals and GAIA marquee letters', 'My Pumpkin fall shower table with a carved name pumpkin', 'Hot air balloon cutout and favors wall with brown and blue balloons', 'Cutie Mart favor shop with personalized snacks and shirts', 'Blush pink and ivory tables with gold candelabras and floral centerpieces', 'Baby K Airlines passport sign beside a light blue chair'])
+    photos: P('bsn-', ['My Pumpkin fall shower backdrop with a scarecrow and orange, teal and taupe balloons', 'Yellow drink shelf with personalized My Sonshine bottles', 'Pink shower backdrop with a giant bow, maternity portrait and pink teddy bears', 'Pink and lilac balloon arch framing maternity photo boards', 'Princess Isle storybook arch entrance with purple balloons', 'Once Upon a Time storybook backdrop with a Cinderella character', 'Yellow treat shelf with teal candy apples and orange bows', 'Gold favors shelf with pink accents beside a maternity photo cutout', 'My Pumpkin fall shower table with a carved name pumpkin', 'My Sonshine thank-you card beside an orange, yellow and white floral centerpiece', 'Yellow Drinks and Treats shelves beside a white display cake', 'Pink castle backdrop with a white loveseat and purple, pink and gold balloons', 'Princess Kayle castle backdrop with a tiered display cake and lit marquee letters', 'My Sonshine centerpiece with orange, yellow and white roses', 'Our Little Gentleman tuxedo centerpiece with black and white roses', 'Our Little Gentleman shower with black and gold balloons and teddy bear table decor', 'Winter wonderland shower with blue chair sashes, a white tree and silver balloons', 'Two Berry Sweet strawberry place setting with a menu and pink and red florals', 'Two Berry Sweet strawberry shower with a pink bow backdrop and red and green balloons', 'Teddy bear in a blazer under a pink, green and navy balloon arch with a cake table', 'Is she a Lauren? gender reveal sign with a plaid bow on green, navy and pink drapes', 'Is he a Ralph? gender reveal sign with a plaid bow on pink, green and navy drapes', 'Oh Baby backdrop with a blue bow, caramel leather loveseat and hot air balloon cutout', 'Hot air balloon cutout and favors wall with brown and blue balloons', 'Hot air balloon centerpiece with a blue striped umbrella and Kyaire treat cart', 'Baby K Airlines passport sign with a plane balloon garland and travel trunks', 'Baby K Airlines stroller of white and blue roses beside a velvet loveseat', 'Baby K Store favor wall with personalized cups and travel pillows', 'Baby Khaza boarding gate entrance with airport signs', 'Black and white shower tables with tall black vases of white hydrangeas', 'Black candlesticks and white hydrangea centerpieces on white tables', 'Garden shower with a green balloon garland, florals and GAIA marquee letters', 'Cutie Mart favor shop with personalized snacks, shirts and a teddy bear holding an orange', 'Green balloon tree with lit butterflies beside framed maternity portraits', 'My Little Cutie centerpiece with an orange tree arrangement and orange satin bows', 'My Little Cutie sweets cart with orange and green balloons and a teddy bear', 'Orange tree centerpiece with teddy bears and a green velvet throne'])
   },
   {
     id: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests',
     title: 'Kid parties with the whole room in on the theme.',
     intro: 'Five tiers on one ladder — from themed décor and balloons up to inflatables, soft play, a ball pit with slide and a two-tier cake.',
     priceLine: 'Starting at $1,700 · up to 75 guests',
-    hero: IMG + 'kp-4.jpg', alt: 'Pastel balloon arch over a dessert cart at a first birthday party',
+    hero: IMG + 'kpn-9.jpg', alt: 'Long basketball party tables with gold chairs and a neon number 5',
     packagesTitle: 'Kid party packages', packagesNote: 'Each tier includes everything in the one before it. Prices are starting prices for the guest count shown.',
     tiers: KIDS, eventType: 'Kid party', chip: 'Kid party', galleryTitle: 'Kid parties we have styled',
-    photos: P('kp-', ['Kid party themed backdrop and balloons', 'Long pink party table set with florals and themed place settings', 'Basketball themed party with jersey backdrop and hoop centerpieces', 'Pastel balloon arch over a dessert cart', 'Crowned first birthday backdrop with blue and white balloons', 'Minnie Mouse first birthday cake table in pink and white', 'Carti Halftime light-up marquee letters with a green, black and white football balloon garland', 'Carti’s Store football party favor shop with personalized snacks, bottles and shirts', 'Football party table with touchdown favor boxes, turf runner and goalpost photo centerpieces', 'Green football concession stands with black velvet tables and football balloons', 'Khiyle’s Karnival design concept with pink striped circus tents, balloons and a carousel horse', 'Unicorn centerpiece with yellow balloons in front of a pastel balloon carousel', 'Carnival first birthday with a melting ice cream centerpiece, treat cart, favor tower and plush animals', 'Pink and white soft play area with a personalized ball pit and treat display'])
+    photos: P('kpn-', ['The Big One first birthday table with personalized cups and a crowned baby portrait', 'Notorious One first birthday welcome sign and crowned baby portrait at the entrance', 'Big One brick wall portrait beside a black, gold and white balloon garland', 'Gold chain balloon garland with a money briefcase and The Notorious One portrait', 'Personalized Capri Sun and chip bags with glitter nail polish on a spa tray', 'Pink sleepover party with teepee tents, personalized robes and a giant bow', 'Basketball fifth birthday table with hoop centerpieces and personalized favor boxes', 'Brayden basketball party with a Happy Birthday banner, treat cake and red loveseat', 'Long basketball party tables with gold chairs and a neon number 5', 'Neon number 5 and candy wall beside the Brayden birthday stage', 'Personalized basketball locker with a jersey, sneakers and a Brayden ball', 'Pink and white heart balloon arch with a Minnie Mouse balloon and kids table', 'Grab Your Ears wall with Minnie ears, a marquee 1 and a candy wall', 'Kalyanis Bowtique first birthday kids table with coloring placemats', 'Kalyanis Bowtique backdrop with a Minnie balloon and tiered treat display', 'Pink velvet guest tables with gold chairs and the Bowtique backdrop', 'Unicorn centerpiece with yellow balloons in front of a pastel balloon carousel', 'Khiyles Treats cart with pastel balloons, cupcakes and popsicle props', 'Khiyles Karnival room with a melting ice cream centerpiece, treat cart and plush animals', 'Carti Half Time Show concession stands with football balloons and black velvet tables', 'Hello Kitty treat pops with pink bows', 'Heart shaped Hello Kitty cake with pink piped frosting', 'Hello Zara turns one kids table with activity placemats and personalized treat boxes', 'Cartis Sweet Shoppe treat display with football candy apples', 'Hello Zara personalized chip cans and chocolate bars', 'Hello Zara Store favor shop with a Hello Kitty cutout and pink drapes', 'Football party centerpieces with goalpost photo frames and touchdown treat boxes', 'Football kids table with personalized Capri Sun pouches and a number 6 photo', 'Cartis Journey milestone photo wall beside a number 6 banner', 'Its Game Day pillow on a caramel leather loveseat', 'Carti Halftime light-up marquee letters with a green, black and white balloon garland', 'Cartis Store favor shop with personalized snacks, bottles and shirts', 'Hello Zara light-up marquee letters with a personalized dance floor', 'Hello Zara Store tote bag wall with white florals', 'Hello Kitty gift shelf with tumblers, headphones and shoes', 'Hello Zara personalized candy bars and favor cups'])
   },
   {
     id: 'weddings', name: 'Weddings & receptions', price: 'Starting at $5,500', guests: 'Up to 100 guests',
     title: 'Weddings and receptions, coordinated and fully set.',
     intro: 'Two packages for up to 100 guests — full reception setup and styling, or the all-inclusive with cake, DJ, catering and a host.',
     priceLine: 'Starting at $5,500 · up to 100 guests · $500 off when paid in full',
-    hero: IMG + 'mu-1.jpg', alt: 'Long reception table with ivory and blush florals, candles and gold accents',
+    hero: IMG + 'wd-2.jpg', alt: 'Dusty blue velvet reception table with tall silver vases of ivory and navy roses',
     packagesTitle: 'Wedding packages', packagesNote: 'Both wedding packages include $500 off when paid in full upfront. Larger weddings are quoted through build your own.',
     weddings: WEDDINGS, eventType: 'Wedding or reception', chip: 'Wedding or reception', galleryTitle: 'Receptions we have styled',
-    photos: P('mu-', ['Long reception table with ivory and blush florals and candles', 'Reception table setting with florals and gold accents', 'Red floral backdrop with pillar candles and a photo display', 'Ivory rose tablescape with gold chargers and crystal glassware', 'Dusty blue velvet head table with tall silver vases of ivory hydrangeas and navy roses', 'Sage green and ivory barn reception with gold candelabras and tall hydrangea centerpieces', 'Burgundy and blush floral centerpiece on a gold arch stand', 'Black candlelit reception table with white hydrangeas and black candelabras', 'Sweetheart table with a gold backdrop, personalized monogram and burgundy and coral florals', 'Mirrored reception table with gold goblets, crystal candelabra and white roses']).filter(p => p.src !== IMG + 'mu-2.jpg')
+    photos: P('wd-', ['Blue and ivory rose floral cascade with floating candles', 'Dusty blue velvet reception table with tall silver vases of ivory and navy roses', 'Sage green and ivory barn reception with gold candelabras and hydrangea centerpieces', 'Floating candles and ivory hydrangeas beside a Rules for a Happy Marriage sign', 'Black candlelit reception table with white hydrangeas before a stained glass backdrop', 'Blush sweetheart table with pink lilies, orchids and floating candles', 'Blush and gold centerpiece with orchids and a gold table number', 'The Parrishs sweetheart table with a wooden arch, barrels and lanterns', 'Ingram sweetheart table with burgundy and coral florals and a gold backdrop', 'White reception table with burgundy runners, red glasses and tall tropical centerpieces', 'Sage green and ivory reception with tall gold hydrangea centerpieces and a floral aisle', 'Red and pink fern centerpiece on a gold arch stand', 'Mr and Mrs sweetheart table with red and orange florals and floating candles', 'Barn reception with burgundy tables and a red, orange and sage sweetheart stage', 'Mirrored table with gold goblets, white roses and personalized menus', 'Ivory reception table with gold goblets and a gold rose cutout backdrop', 'Bride carrying a red, white and sage bouquet', 'Long reception table with orange and teal linens and tall white and rust centerpieces', 'Orange velvet tables beneath a green willow tree centerpiece'])
   },
   {
     id: 'birthdays', name: 'Adult birthdays & build your own', price: 'Starting at $1,700', guests: 'Five tiers · or build your own',
     title: 'Celebrate in style, down to the last detail.',
     intro: 'Décor designed around your theme, colors and vision — for birthdays, milestone celebrations and other adult parties. Or build your own custom event package.',
     priceLine: 'Starting at $1,700 · up to 75 guests · travel and taxes not included',
-    hero: IMG + 'ad-1.jpg', alt: 'Black and white milestone birthday tablescape with tall feather centerpieces',
+    hero: IMG + 'adn-2.jpg', alt: 'Black velvet 18th birthday table with silver candelabras and a light-up 18',
     packagesTitle: '2026 Adult Celebration Décor Packages', packagesNote: 'Celebrate in style with décor designed around your theme, colors and vision. Travel and taxes are not included. Prefer to pick item by item? Build your own custom package below.',
     tiers: ADULT, build: BUILD, eventType: 'Adult birthday', chip: 'Build your own', galleryTitle: 'Celebrations we have styled',
-    photos: P('ad-', ['Black and white milestone tablescape with feather centerpieces', 'Navy and gold 60th birthday tablescape with charger plates', 'Royal blue and gold backdrop with specialty seating']).concat([{ src: IMG + 'mu-3.jpg', alt: 'Red floral backdrop with pillar candles and a personalized photo display' }])
+    photos: P('adn-', ['18th birthday favors shelf with personalized chips and bottles beside a black and silver balloon garland', 'Black velvet 18th birthday table with silver candelabras and a light-up 18', 'Silver candelabra tablescape with black glassware in front of a light-up 18', 'Black and silver 18th birthday tables with feather centerpieces and a favors wall', 'Tuskegee graduation head table with a diploma, scholar stoles and black feathers', 'Class of 2026 graduation head table with a Tuskegee banner and black velvet draping', 'Gold sequin 70th birthday tables with gold vases of white hydrangeas', 'Black and gold place setting with a personalized menu and table number', 'Graduation party tables with gold chargers, black glassware and a mirrored centerpiece', 'Personalized graduate favors wall with chips, bottles and gum', 'No More Taking Notes composition book treat wall with black and gold balloons', 'Two tier birthday cake with a jeweled crown and black ribbons', 'Gold sequin head table leading to a light-up 70 and portrait backdrop', 'Black and white birthday table with palm leaves, roses and a neon Happy Birthday sign', 'Pastor Appreciation personalized sparkling cider bottle beside a Bible favor', 'Black feather and candle centerpiece with gold chairs and white draping', 'Pastor Appreciation banquet with feather centerpieces, a candy wall and portrait banners', 'Pastor Appreciation head table with glass candelabras and a scripture sign', 'Royal blue and gold 60th birthday table with a mirrored centerpiece and portrait banner'])
+  },
+  {
+    id: 'corporate', name: 'Corporate & community events', price: 'Custom quote', guests: 'Company, school and community events',
+    title: 'Corporate and community events, styled around your brand.',
+    intro: 'Company celebrations, brand events, school programs and community gatherings, designed around your logo, colors and guests.',
+    priceLine: 'Quoted by scope and date',
+    hero: IMG + 'cc-9.jpg', alt: 'Sprinkle Squad Bakery Storefront with a striped awning, favors wall and cupcake props',
+    packagesTitle: '', packagesNote: '',
+    eventType: 'Corporate or community event', chip: 'Corporate or community event', galleryTitle: 'Corporate and community events we have styled',
+    photos: P('cc-', ['Holiday hot cocoa cart with candy canes, a gingerbread figure and a red, green and gold balloon garland', 'Sprinkle Squad Junior Baking Academy entrance arch with cupcake panels and rainbow drapes', 'Sprinkle Squad holiday welcome sign with nutcrackers and a red, white and green balloon garland', 'Sprinkle Squad holiday bakery store with personalized cups, treats and oven mitts', 'Inflatable gingerbread house entrance arch', 'Sprinkle Squad holiday photo wall with a cream loveseat and an inflatable gingerbread man', 'Sprinkle Squad treats display with a tiered cake stand and a rainbow balloon garland', 'Sprinkle Squad logo photo wall with a rainbow balloon garland and colorful drapes', 'Sprinkle Squad Bakery Storefront with a striped awning, favors wall and cupcake props', 'Sprinkle Squad Bakery Storefront shelves with treat boxes and a giant cupcake', 'Personalized Sprinkle Squad aprons and yellow shirts on a garment rack'])
   },
   {
     id: 'rentals', name: 'Rentals', price: 'Quoted per item', guests: 'Backdrops, seating, booths and more',
@@ -687,7 +700,7 @@ const CATS = [
   }
 ];
 
-const CHIPS = ['Wedding or reception', 'All-inclusive package', 'Baby shower', 'Kid party', 'Adult birthday', 'Retirement party', 'Build your own', 'Rentals only'];
+const CHIPS = ['Wedding or reception', 'All-inclusive package', 'Baby shower', 'Kid party', 'Adult birthday', 'Retirement party', 'Build your own', 'Corporate or community event', 'Rentals only'];
 
 class Component extends DCLogic {
   state = {
@@ -818,8 +831,8 @@ class Component extends DCLogic {
       phone: '334-718-3128',
       isCategory: s.page === 'category',
       categories: CATS.map(c => ({ name: c.name, price: c.price, guests: c.guests, hero: c.hero, alt: c.alt, go: () => this.goCat(c.id) })),
-      catTabs: CATS.map(c => Object.assign({ label: c.id === 'birthdays' ? 'Adult birthdays' : c.name, go: () => this.goCat(c.id) }, pill(c.id === cat.id))),
-      cat: Object.assign({}, cat, { tiers: (cat.tiers || []).map(t => Object.assign({ hasName: !!t.name }, t)), hasTiers: !!cat.tiers, isWeddings: cat.id === 'weddings', hasWeddings: !!cat.weddings, hasBuild: !!cat.build, hasRentals: !!cat.rentals, hasPhotos: cat.photos.length > 0 }),
+      catTabs: CATS.map(c => Object.assign({ label: c.id === 'birthdays' ? 'Adult birthdays' : c.id === 'corporate' ? 'Corporate & community' : c.name, go: () => this.goCat(c.id) }, pill(c.id === cat.id))),
+      cat: Object.assign({}, cat, { tiers: (cat.tiers || []).map(t => Object.assign({ hasName: !!t.name }, t)), hasTiers: !!cat.tiers, isWeddings: cat.id === 'weddings', hasWeddings: !!cat.weddings, hasBuild: !!cat.build, hasRentals: !!cat.rentals, hasPackages: !!(cat.tiers || cat.weddings || cat.build || cat.rentals), hasPhotos: cat.photos.length > 0 }),
       catPhotos: cat.photos.map(p => Object.assign({}, p, { open: () => this.setState({ lightbox: p }) })),
       nextCat: { name: nxt.name, go: () => this.goCat(nxt.id) },
       openCatQuote: this.openCatQuote,
@@ -927,7 +940,7 @@ class Component extends DCLogic {
       consultSummary: dayLabel ? 'Selected: ' + dayLabel + (s.slot ? ' at ' + s.slot : ' — pick a time') : 'Pick a day and a time above.',
 
       quoteFields: quoteFields,
-      eventTypes: ['Baby shower', 'Kid party', 'Adult birthday', 'Wedding or reception', 'Retirement party', 'Other'],
+      eventTypes: ['Baby shower', 'Kid party', 'Adult birthday', 'Wedding or reception', 'Retirement party', 'Corporate or community event', 'Other'],
       eventType: s.eventType,
       setEventType: (e) => this.setState({ eventType: e.target.value }),
       serviceChips: CHIPS.map(c => Object.assign({
