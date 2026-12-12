@@ -295,13 +295,16 @@
         </div>
         <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
           <div style="background:#17140F;color:#FBF9F5;padding:30px 28px">
-            <p style="margin:0 0 8px;font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:#CFB285">Luxury tiers</p>
-            <p style="margin:0 0 10px;font-family:'Prata',Didot,serif;font-size:29px;line-height:1.1">$4,500 · $5,000 · $6,000 and up</p>
-            <p style="margin:0;font-size:15px;line-height:1.65;color:#EDE8DE">Fully customizable around your theme, guest count, budget and overall vision.</p>
+            <p style="margin:0 0 8px;font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:#CFB285">{{ cat.luxLabel }}</p>
+            <p style="margin:0 0 10px;font-family:'Prata',Didot,serif;font-size:29px;line-height:1.1">{{ cat.luxPrices }}</p>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:#EDE8DE">{{ cat.luxText }}</p>
           </div>
           <div style="background:#F5F0E8;border:1px solid #E7E0D4;padding:30px 28px">
             <p style="margin:0 0 8px;font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:#8E7142">Before you book</p>
             <p style="margin:0 0 10px;font-size:15px;line-height:1.65;color:#57514A">Guests can be added up to 60 days before your event, and final guest counts are due no later than 60 days out. Some changes are not possible inside 60 days.</p>
+            <sc-if value="{{ cat.hasBookExtra }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0 0 10px;font-size:15px;line-height:1.65;color:#57514A">{{ cat.bookExtra }}</p>
+            </sc-if>
             <p style="margin:0;font-size:12.5px;color:#6B655C">Starting prices · taxes and mileage not included</p>
           </div>
         </div>
@@ -558,7 +561,7 @@ const IMG = 'img/';
 
 const TEASERS = [
   { cat: 'baby', name: 'Baby showers', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'bsn-13.jpg', alt: 'Princess Kayle castle backdrop with a tiered display cake and lit marquee letters' },
-  { cat: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests', src: IMG + 'kpn-9.jpg', alt: 'Long basketball party tables with gold chairs and a neon number 5' },
+  { cat: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five packages · up to 75 guests', src: IMG + 'kpn-9.jpg', alt: 'Long basketball party tables with gold chairs and a neon number 5' },
   { cat: 'weddings', name: 'Weddings & receptions', price: 'Starting at $5,500', guests: 'Up to 100 guests', src: IMG + 'bride-2026.png', alt: 'Mrs. Gillette, Elegant Designs 2026 Favorite Bride, in a white lace gown at a gold and ivory reception setup' },
   { cat: 'birthdays', name: 'Adult birthdays & build your own', price: 'Starting at $1,700', guests: 'Five tiers · or build your own', src: IMG + 'adn-2.jpg', alt: 'Black velvet 18th birthday table with silver candelabras and a light-up 18' },
   { cat: 'corporate', name: 'Corporate & community events', price: 'Custom quote', guests: 'Company, school and community events', src: IMG + 'cc-9.jpg', alt: 'Sprinkle Squad Bakery Storefront with a striped awning, favors wall and cupcake props' }
@@ -611,11 +614,11 @@ const ADULT = [
 ];
 
 const KIDS = [
-  { price: '$1,700', guests: 'Up to 50 guests', items: ['Themed décor', 'Party favors', 'Balloons', 'Welcome sign', 'Themed photo displays'] },
-  { price: '$2,000', guests: 'Up to 50 guests', items: ['Everything in $1,700', 'Sweet treats', 'Floor wrap', 'Custom backdrop', 'Age-number display'] },
-  { price: '$2,500', guests: 'Up to 50 guests', items: ['Everything in $2,000', 'Candy wall', 'Lounge area', 'White inflatable'] },
-  { price: '$2,800', guests: 'Up to 50 guests', items: ['Everything in $2,500', '360 photo booth', 'One inflatable', 'Soft-play area'] },
-  { price: '$3,050', guests: '50 to 75 guests', items: ['Everything in $2,800', 'Lounge and name or age display', 'Two-tier cake', 'Inflatable and ball pit with slide', 'Soft play'] }
+  { name: 'The Classic Experience', price: '$1,700', guests: 'Up to 50 guests', items: ['Basic themed décor', 'Party favors', 'Balloon décor', 'Personalized welcome sign', 'Themed decorative prints'] },
+  { name: 'The Deluxe Experience', price: '$2,000', guests: 'Up to 50 guests', items: ['Everything in The Classic, plus:', 'Upgraded themed décor', 'Sweet treats', 'Custom floor wrap', 'Customized backdrop', 'Age display', 'White inflatable'] },
+  { name: 'The Signature Experience', price: '$2,500', guests: 'Up to 50 guests', items: ['Everything in The Deluxe, plus:', 'Full themed décor', 'Candy wall', 'Soft play area'] },
+  { name: 'The Ultimate Experience', price: '$2,800', guests: 'Up to 50 guests', items: ['Everything in The Signature, plus:', '360 photo booth'] },
+  { name: 'The VIP Luxury Experience', price: '$3,050', guests: '50 to 75 guests', items: ['Everything in The Ultimate, plus:', 'Full luxury themed décor', 'Balloon installations and garlands', 'Personalized name or age display (names up to six letters)', 'Two-tier birthday cake', 'Ball pit with slide'] }
 ];
 
 const RENTALS = [
@@ -651,11 +654,13 @@ const CATS = [
   },
   {
     id: 'kids', name: 'Kid parties', price: 'Starting at $1,700', guests: 'Five tiers · up to 75 guests',
-    title: 'Kid parties with the whole room in on the theme.',
-    intro: 'Five tiers on one ladder — from themed décor and balloons up to inflatables, soft play, a ball pit with slide and a two-tier cake.',
+    title: 'Every birthday deserves an Elegant Designs Experience.',
+    intro: 'From intimate birthday celebrations to extravagant themed experiences, every party is designed especially for your little one — five packages from $1,700, plus fully custom luxury experiences.',
     priceLine: 'Starting at $1,700 · up to 75 guests',
     hero: IMG + 'kpn-9.jpg', alt: 'Long basketball party tables with gold chairs and a neon number 5',
-    packagesTitle: 'Kid party packages', packagesNote: 'Each tier includes everything in the one before it. Prices are starting prices for the guest count shown.',
+    packagesTitle: '2026 Luxury Kids’ Birthday Packages', packagesNote: 'Each package includes everything in the one before it. Soft play and inflatable options depend on your child’s age and what your venue allows.',
+    luxLabel: 'Exclusive luxury experiences', luxPrices: 'Platinum $4,500 · Royal $5,000 · Elite $6,000 and up', luxText: 'For a more extravagant, fully customized celebration. Each one is designed around your vision, theme, guest count and the enhancements you want.',
+    bookExtra: 'When you reach out, share your event date, preferred theme, estimated guest count, event location and budget.',
     tiers: KIDS, eventType: 'Kid party', chip: 'Kid party', galleryTitle: 'Kid parties we have styled',
     photos: P('kpn-', ['The Big One first birthday table with personalized cups and a crowned baby portrait', 'Notorious One first birthday welcome sign and crowned baby portrait at the entrance', 'Big One brick wall portrait beside a black, gold and white balloon garland', 'Gold chain balloon garland with a money briefcase and The Notorious One portrait', 'Personalized Capri Sun and chip bags with glitter nail polish on a spa tray', 'Pink sleepover party with teepee tents, personalized robes and a giant bow', 'Basketball fifth birthday table with hoop centerpieces and personalized favor boxes', 'Brayden basketball party with a Happy Birthday banner, treat cake and red loveseat', 'Long basketball party tables with gold chairs and a neon number 5', 'Neon number 5 and candy wall beside the Brayden birthday stage', 'Personalized basketball locker with a jersey, sneakers and a Brayden ball', 'Pink and white heart balloon arch with a Minnie Mouse balloon and kids table', 'Grab Your Ears wall with Minnie ears, a marquee 1 and a candy wall', 'Kalyanis Bowtique first birthday kids table with coloring placemats', 'Kalyanis Bowtique backdrop with a Minnie balloon and tiered treat display', 'Pink velvet guest tables with gold chairs and the Bowtique backdrop', 'Unicorn centerpiece with yellow balloons in front of a pastel balloon carousel', 'Khiyles Treats cart with pastel balloons, cupcakes and popsicle props', 'Khiyles Karnival room with a melting ice cream centerpiece, treat cart and plush animals', 'Carti Half Time Show concession stands with football balloons and black velvet tables', 'Hello Kitty treat pops with pink bows', 'Heart shaped Hello Kitty cake with pink piped frosting', 'Hello Zara turns one kids table with activity placemats and personalized treat boxes', 'Cartis Sweet Shoppe treat display with football candy apples', 'Hello Zara personalized chip cans and chocolate bars', 'Hello Zara Store favor shop with a Hello Kitty cutout and pink drapes', 'Football party centerpieces with goalpost photo frames and touchdown treat boxes', 'Football kids table with personalized Capri Sun pouches and a number 6 photo', 'Cartis Journey milestone photo wall beside a number 6 banner', 'Its Game Day pillow on a caramel leather loveseat', 'Carti Halftime light-up marquee letters with a green, black and white balloon garland', 'Cartis Store favor shop with personalized snacks, bottles and shirts', 'Hello Zara light-up marquee letters with a personalized dance floor', 'Hello Zara Store tote bag wall with white florals', 'Hello Kitty gift shelf with tumblers, headphones and shoes', 'Hello Zara personalized candy bars and favor cups'])
   },
@@ -832,7 +837,7 @@ class Component extends DCLogic {
       isCategory: s.page === 'category',
       categories: CATS.map(c => ({ name: c.name, price: c.price, guests: c.guests, hero: c.hero, alt: c.alt, go: () => this.goCat(c.id) })),
       catTabs: CATS.map(c => Object.assign({ label: c.id === 'birthdays' ? 'Adult birthdays' : c.id === 'corporate' ? 'Corporate & community' : c.name, go: () => this.goCat(c.id) }, pill(c.id === cat.id))),
-      cat: Object.assign({}, cat, { tiers: (cat.tiers || []).map(t => Object.assign({ hasName: !!t.name }, t)), hasTiers: !!cat.tiers, isWeddings: cat.id === 'weddings', hasWeddings: !!cat.weddings, hasBuild: !!cat.build, hasRentals: !!cat.rentals, hasPackages: !!(cat.tiers || cat.weddings || cat.build || cat.rentals), hasPhotos: cat.photos.length > 0 }),
+      cat: Object.assign({ luxLabel: 'Luxury tiers', luxPrices: '$4,500 · $5,000 · $6,000 and up', luxText: 'Fully customizable around your theme, guest count, budget and overall vision.' }, cat, { hasBookExtra: !!cat.bookExtra, tiers: (cat.tiers || []).map(t => Object.assign({ hasName: !!t.name }, t)), hasTiers: !!cat.tiers, isWeddings: cat.id === 'weddings', hasWeddings: !!cat.weddings, hasBuild: !!cat.build, hasRentals: !!cat.rentals, hasPackages: !!(cat.tiers || cat.weddings || cat.build || cat.rentals), hasPhotos: cat.photos.length > 0 }),
       catPhotos: cat.photos.map(p => Object.assign({}, p, { open: () => this.setState({ lightbox: p }) })),
       nextCat: { name: nxt.name, go: () => this.goCat(nxt.id) },
       openCatQuote: this.openCatQuote,
